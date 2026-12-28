@@ -1,0 +1,6 @@
+name: clinpgxsql2triples
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - tqdm=4.70.2
