@@ -109,7 +109,7 @@ class DrugsTTLFactory(AbstractTTLFactory):
         'URL': {
             'voc_x_predicate': 'x-webresource',
             'voc_id': '',
-            'write_definition': False,
+            'write_definition': True,
             'mapping_predicate': ''
         },
         'ClinicalTrials.gov': {
@@ -513,18 +513,28 @@ class DrugsTTLFactory(AbstractTTLFactory):
                                                uri_in_voc_subject)
 
     def _write_external_vocabulary_ref_predicates_definitions(self, logger):
-        for vocabulary in DrugsTTLFactory._external_vocabularies:
-            voc_x_predicate = DrugsTTLFactory._external_vocabularies[vocabulary]['voc_x_predicate']
-            self._write_external_vocabulary_ref_predicate_definition(voc_x_predicate)
+        for name, vocabulary in DrugsTTLFactory._external_vocabularies.items():
+            self._write_external_vocabulary_ref_predicate_definition(vocabulary['voc_x_predicate'])
+            self._write_x_pharmgkb_predicate_definition(vocabulary['voc_id'])
 
-            if not DrugsTTLFactory._external_vocabularies[vocabulary]['confidence']:
-                logger.warning(vocabulary + " identifier and namespace may be wrong")
+            if not vocabulary['confidence']:
+                logger.warning(name + " identifier and namespace may be wrong")
 
     def _write_cross_references_predicates_definitions(self):
-        for cross_ref_source in DrugsTTLFactory._cross_references_sources:
-            if DrugsTTLFactory._cross_references_sources[cross_ref_source]['write_definition']:
-                self._write_external_vocabulary_ref_predicate_definition(
-                    DrugsTTLFactory._cross_references_sources[cross_ref_source]['voc_x_predicate'])
+        for source in DrugsTTLFactory._cross_references_sources.values():
+            if source['write_definition']:
+                self._write_external_vocabulary_ref_predicate_definition(source['voc_x_predicate'])
+
+                if source['voc_id'] != '':
+                    self._write_x_pharmgkb_predicate_definition(source['voc_id'])
+
+    def _write_x_pharmgkb_predicate_definition(self, voc_id):
+        self._write_triple("<http://bio2rdf.org/" + voc_id + "_vocabulary:x-pharmgkb>",
+                           "<http://www.w3.org/2000/01/rdf-schema#label>",
+                           "\"x pharmgkb [" + voc_id + "_vocabulary:x-pharmgkb]\"@en")
+        self._write_triple("<http://bio2rdf.org/" + voc_id + "_vocabulary:x-pharmgkb>",
+                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+                           "<http://www.w3.org/2002/07/owl#ObjectProperty>")
 
     def _write_external_vocabulary_ref_predicate_definition(self, voc_x_predicate):
         self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
