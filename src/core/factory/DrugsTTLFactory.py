@@ -298,8 +298,8 @@ class DrugsTTLFactory(AbstractTTLFactory):
     def _write_drugs(self, logger):
         rows_drugs = self._query_db('SELECT DISTINCT * FROM chemicals')
 
-        unknown_ext_vocabularies = {}
-        unknown_cross_ref_sources = {}
+        unknown_ext_vocabularies = set()
+        unknown_cross_ref_sources = set()
         for r in tqdm.tqdm(rows_drugs):
             drug_pharmgkb_id = str(r[0])
             name = self._escape(r[1])
@@ -391,7 +391,7 @@ class DrugsTTLFactory(AbstractTTLFactory):
                     if t[0] not in unknown_ext_vocabularies:
                         logger.warning(t[0] + " was used as external vocabularies but unknown. Involved statements " +
                                        "were not imported.")
-                        unknown_ext_vocabularies[t[0]] = True
+                        unknown_ext_vocabularies.add(t[0])
                 else:
                     voc_x_predicate = DrugsTTLFactory._external_vocabularies[t[0]]['voc_x_predicate']
                     voc_id = DrugsTTLFactory._external_vocabularies[t[0]]['voc_id']
@@ -447,7 +447,7 @@ class DrugsTTLFactory(AbstractTTLFactory):
                     if t[0] not in unknown_cross_ref_sources:
                         logger.warning(t[0] + " was used as cross reference but unknown. Involved statements " +
                                        "were not imported.")
-                        unknown_cross_ref_sources[t[0]] = True
+                        unknown_cross_ref_sources.add(t[0])
                 else:
                     voc_x_predicate = DrugsTTLFactory._cross_references_sources[t[0]]['voc_x_predicate']
                     voc_id = DrugsTTLFactory._cross_references_sources[t[0]]['voc_id']
