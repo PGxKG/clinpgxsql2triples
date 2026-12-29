@@ -431,9 +431,6 @@ class DrugsTTLFactory(AbstractTTLFactory):
                     self._write_triple(uri_in_voc_subject,
                                        "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
                                        "<http://bio2rdf.org/" + voc_id + "_vocabulary:Resource>")
-                    self._write_triple(uri_in_voc_subject,
-                                       "<http://rdfs.org/ns/void#inDataset>",
-                                       "<http://bio2rdf.org/pharmgkb_resource:bio2rdf.dataset.pharmgkb.R4>")
 
                     if mapping_predicate == "rdf:type":
                         self._write_triple(subject,
@@ -501,9 +498,6 @@ class DrugsTTLFactory(AbstractTTLFactory):
                         self._write_triple(uri_in_voc_subject,
                                            "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
                                            "<http://bio2rdf.org/" + voc_id + "_vocabulary:Resource>")
-                        self._write_triple(uri_in_voc_subject,
-                                           "<http://rdfs.org/ns/void#inDataset>",
-                                           "<http://bio2rdf.org/pharmgkb_resource:bio2rdf.dataset.pharmgkb.R4>")
 
                         if mapping_predicate == "owl:sameAs":
                             self._write_triple(subject,

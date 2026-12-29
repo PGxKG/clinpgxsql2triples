@@ -208,7 +208,6 @@ the following triples will be generated:
 <http://bio2rdf.org/VOC:EXT_ID> <http://www.w3.org/2002/07/owl#sameAs> <http://identifiers.org/VOC/EXT_ID>.
 <http://identifiers.org/VOC/EXT_ID> <http://www.w3.org/2002/07/owl#sameAs> <http://bio2rdf.org/VOC:EXT_ID>.
 <http://bio2rdf.org/VOC:EXT_ID> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://bio2rdf.org/VOC_vocabulary:Resource>.
-<http://bio2rdf.org/VOC:EXT_ID> <http://rdfs.org/ns/void#inDataset> <http://bio2rdf.org/pharmgkb_resource:bio2rdf.dataset.pharmgkb.R4>.
 ```
 
 If the mapping predicate associated with an external vocabulary is ``rdf:type``, the following triples are generated:
@@ -242,7 +241,6 @@ _For all others_:
 <http://bio2rdf.org/CSS:EXT_ID> <http://www.w3.org/2002/07/owl#sameAs> <http://identifiers.org/CSS/EXT_ID>.
 <http://identifiers.org/CSS/EXT_ID> <http://www.w3.org/2002/07/owl#sameAs> <http://bio2rdf.org/CSS:EXT_ID>.
 <http://bio2rdf.org/CSS:EXT_ID> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://bio2rdf.org/CSS_vocabulary:Resource>.
-<http://bio2rdf.org/CSS:EXT_ID> <http://rdfs.org/ns/void#inDataset> <http://bio2rdf.org/pharmgkb_resource:bio2rdf.dataset.pharmgkb.R4>.
 ```
 
 If the mapping predicate associated to the cross-reference source is ``owl:sameAs`` the following triples are generated:
