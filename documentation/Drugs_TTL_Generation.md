@@ -82,8 +82,8 @@ For a predicate PREDICATE, the following triples are generated:
 | UMLS | x-umls | umls | rdf:type | Not in the original .nq files of PharmGKB. Not sure for the identifier term, namespace, etc. |
 | MedDRA | x-meddra | meddra | | Not in the original .nq files of PharmGKB. Not sure for the identifier term, namespace, etc. |
 | MeSH | x-mesh | mesh | rdf:type | Not in the original .nq files of PharmGKB. Not sure for the identifier term, namespace, etc. |
-| NDFRT | x-ndfrt | ndfrt | rdf:type | Not in the original .nq files of PharmGKB. Not sure for the identifier term, namespace, etc. |
-| SnoMedCT | x-snomedct | snomedct  | rdf:type | Not in the original .nq files of PharmGKB. Not sure for the identifier term, namespace, etc. |
+| NDF-RT | x-ndfrt | ndfrt | rdf:type | Not in the original .nq files of PharmGKB. Not sure for the identifier term, namespace, etc. |
+| SnoMed CT | x-snomedct | snomedct  | rdf:type | Not in the original .nq files of PharmGKB. Not sure for the identifier term, namespace, etc. |
 | RxNorm | x-rxnorm | rxnorm | rdf:type | Not in the original .nq files of PharmGKB. Not sure for the identifier term, namespace, etc. |
 
 Every other external vocabulary will not be added to the file.
@@ -106,12 +106,14 @@ Every other external vocabulary will not be added to the file.
 | Drugs Product Database (DPD) | x-dpd | dpd | |
 | FDA Drug Label at DailyMed | x-dailymed | dailymed | |
 | GenBank | x-genbank | genbank | |
-| National Drug Code Directory | x-ndc | ndc | |
-| UniProtKB | x-uniprot | uniprot | |
+| NDC | x-ndc | ndc | |
+| UniProt | x-uniprot | uniprot | |
 | ChEBI | x-chebi | chebi | rdf:type |
 | IUPHAR Ligand | x-iupharligand | iuphar.ligand | |
-| HET | x-het | ccd | |
+| PDB Ligand | x-het | ccd | |
 | Chemical Abstracts Service | x-cas | cas | |
+| ChEMBL | x-chembl | chembl.compound | |
+| HMDB | x-hmdb | hmdb | |
 
 Every other cross references source will not be added to the file.
 

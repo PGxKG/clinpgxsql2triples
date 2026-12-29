@@ -31,13 +31,13 @@ class DrugsTTLFactory(AbstractTTLFactory):
             'confidence': False,  # Not in the .nq file. Not sure for the identifier term, namespace, etc.
             'mapping_predicate': 'rdf:type'
         },
-        'NDFRT': {
+        'NDF-RT': {
             'voc_x_predicate': 'x-ndfrt',
             'voc_id': 'ndfrt',
             'confidence': False,  # Not in the .nq file. Not sure for the identifier term, namespace, etc.
             'mapping_predicate': 'rdf:type'
         },
-        'SnoMedCT': {
+        'SnoMed CT': {
             'voc_x_predicate': 'x-snomedct',
             'voc_id': 'snomedct',
             'confidence': False,  # Not in the .nq file. Not sure for the identifier term, namespace, etc.
@@ -136,13 +136,13 @@ class DrugsTTLFactory(AbstractTTLFactory):
             'write_definition': True,
             'mapping_predicate': ''
         },
-        'National Drug Code Directory': {
+        'NDC': {
             'voc_x_predicate': 'x-ndc',
             'voc_id': 'ndc',
             'write_definition': True,
             'mapping_predicate': ''
         },
-        'UniProtKB': {
+        'UniProt': {
             'voc_x_predicate': 'x-uniprot',
             'voc_id': 'uniprot',
             'write_definition': True,
@@ -160,7 +160,7 @@ class DrugsTTLFactory(AbstractTTLFactory):
             'write_definition': True,
             'mapping_predicate': ''
         },
-        'HET': {
+        'PDB Ligand': {
             'voc_x_predicate': 'x-het',
             'voc_id': 'ccd',
             'write_definition': True,
@@ -169,6 +169,18 @@ class DrugsTTLFactory(AbstractTTLFactory):
         'Chemical Abstracts Service': {
             'voc_x_predicate': 'x-cas',
             'voc_id': 'cas',
+            'write_definition': True,
+            'mapping_predicate': ''
+        },
+        'ChEMBL': {
+            'voc_x_predicate': 'x-chembl',
+            'voc_id': 'chembl.compound',
+            'write_definition': True,
+            'mapping_predicate': ''
+        },
+        'HMDB': {
+            'voc_x_predicate': 'x-hmdb',
+            'voc_id': 'hmdb',
             'write_definition': True,
             'mapping_predicate': ''
         }
