@@ -174,46 +174,13 @@ class GenesTTLFactory(AbstractTTLFactory):
         AbstractTTLFactory.__init__(self, db_path, ttl_path)
 
     def generate_ttl(self, logger):
-        self._write_preamble()
+        self._write_preamble("Gene")
         self._write_predicates_declarations()
         self._write_cross_references_predicate_declarations()
 
         self._write_genes(logger)
 
         self._close()
-
-    def _write_preamble(self):
-        self._write_resource("pharmgkb_vocabulary", "Gene", "PharmGKB Gene", "<http://www.w3.org/2002/07/owl#Class>")
-        self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:namespace>",
-                           "<http://www.w3.org/2000/01/rdf-schema#label>",
-                           "\"Bio2RDF namespace\"")
-        self._write_type("<http://bio2rdf.org/bio2rdf_vocabulary:namespace>",
-                         "<http://www.w3.org/2002/07/owl#DatatypeProperty>")
-        self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:identifier>",
-                           "<http://www.w3.org/2000/01/rdf-schema#label>",
-                           "\"Bio2RDF identifier\"")
-        self._write_type("<http://bio2rdf.org/bio2rdf_vocabulary:identifier>",
-                         "<http://www.w3.org/2002/07/owl#DatatypeProperty>")
-        self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:uri>",
-                           "<http://www.w3.org/2000/01/rdf-schema#label>",
-                           "\"Bio2RDF uri\"")
-        self._write_type("<http://bio2rdf.org/bio2rdf_vocabulary:uri>",
-                         "<http://www.w3.org/2002/07/owl#DatatypeProperty>")
-        self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:x-identifiers.org>",
-                           "<http://www.w3.org/2000/01/rdf-schema#label>",
-                           "\"identifiers.org URI\"")
-        self._write_type("<http://bio2rdf.org/bio2rdf_vocabulary:x-identifiers.org>",
-                         "<http://www.w3.org/2002/07/owl#ObjectProperty>")
-        self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:x-provider-uri>",
-                           "<http://www.w3.org/2000/01/rdf-schema#label>",
-                           "\"Provider URI\"")
-        self._write_type("<http://bio2rdf.org/bio2rdf_vocabulary:x-provider-uri>",
-                         "<http://www.w3.org/2002/07/owl#ObjectProperty>")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Resource>",
-                           "<http://www.w3.org/2000/01/rdf-schema#label>",
-                           "\"pharmgkb resource [pharmgkb_vocabulary:Resource]\"")
-        self._write_type("<http://bio2rdf.org/pharmgkb_vocabulary:Resource>",
-                         "<http://www.w3.org/2000/01/rdf-schema#Resource>")
 
     def _write_genes(self, logger):
         rows_genes = self._query_db('SELECT DISTINCT pharmgkb_id, has_variant_annotation, ' +

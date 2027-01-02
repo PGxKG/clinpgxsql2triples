@@ -76,6 +76,31 @@ class AbstractTTLFactory:
         else:
             return "false"
 
+    def _write_preamble(self, class_name):
+        # Declare the class of the resources in the file (e.g., Drug, Gene), and the Bio2RDF predicates
+        self._write_resource("pharmgkb_vocabulary", class_name, "PharmGKB " + class_name,
+                             "<http://www.w3.org/2002/07/owl#Class>")
+
+        for subject, label, rdf_type in [
+            ("<http://bio2rdf.org/bio2rdf_vocabulary:namespace>",
+             "Bio2RDF namespace",
+             "<http://www.w3.org/2002/07/owl#DatatypeProperty>"),
+            ("<http://bio2rdf.org/bio2rdf_vocabulary:identifier>",
+             "Bio2RDF identifier",
+             "<http://www.w3.org/2002/07/owl#DatatypeProperty>"),
+            ("<http://bio2rdf.org/bio2rdf_vocabulary:uri>",
+             "Bio2RDF uri",
+             "<http://www.w3.org/2002/07/owl#DatatypeProperty>"),
+            ("<http://bio2rdf.org/bio2rdf_vocabulary:x-identifiers.org>",
+             "identifiers.org URI",
+             "<http://www.w3.org/2002/07/owl#ObjectProperty>"),
+            ("<http://bio2rdf.org/pharmgkb_vocabulary:Resource>",
+             "pharmgkb resource [pharmgkb_vocabulary:Resource]",
+             "<http://www.w3.org/2000/01/rdf-schema#Resource>")
+        ]:
+            self._write_triple(subject, "<http://www.w3.org/2000/01/rdf-schema#label>", "\"" + label + "\"")
+            self._write_type(subject, rdf_type)
+
     def _write_predicates_declarations(self):
         for predicate_name in self._predicates:
             self._write_resource("pharmgkb_vocabulary", predicate_name, predicate_name,

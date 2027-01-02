@@ -32,8 +32,6 @@ At the beginning of the file, all metadata will be described:
 <http://bio2rdf.org/bio2rdf_vocabulary:uri> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty>.
 <http://bio2rdf.org/bio2rdf_vocabulary:x-identifiers.org> <http://www.w3.org/2000/01/rdf-schema#label> "identifiers.org URI".
 <http://bio2rdf.org/bio2rdf_vocabulary:x-identifiers.org> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>.
-<http://bio2rdf.org/bio2rdf_vocabulary:x-provider-uri> <http://www.w3.org/2000/01/rdf-schema#label> "Provider URI".
-<http://bio2rdf.org/bio2rdf_vocabulary:x-provider-uri> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>.
 <http://bio2rdf.org/pharmgkb_vocabulary:Resource> <http://www.w3.org/2000/01/rdf-schema#label> "pharmgkb resource [pharmgkb_vocabulary:Resource]".
 <http://bio2rdf.org/pharmgkb_vocabulary:Resource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>.
 ```
