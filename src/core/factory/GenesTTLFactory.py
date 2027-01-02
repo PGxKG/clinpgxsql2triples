@@ -203,7 +203,7 @@ class GenesTTLFactory(AbstractTTLFactory):
                            "<http://bio2rdf.org/pharmgkb_vocabulary:Resource>")
         self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Gene>",
                            "<http://rdfs.org/ns/void#inDataset>",
-                           "<http://bio2rdf.org/pharmgkb_resource:bio2rdf.dataset.pharmgkb.R4>")
+                           self._DATASET_URI)
         self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Gene>",
                            "<http://www.w3.org/2000/01/rdf-schema#label>",
                            "\"PharmGKB Gene [pharmgkb_vocabulary:Gene]\"@en")
@@ -264,7 +264,7 @@ class GenesTTLFactory(AbstractTTLFactory):
                                "<http://bio2rdf.org/pharmgkb_vocabulary:Resource>")
             self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
                                "<http://rdfs.org/ns/void#inDataset>",
-                               "<http://bio2rdf.org/pharmgkb_resource:bio2rdf.dataset.pharmgkb.R4>")
+                               self._DATASET_URI)
             self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
                                "<http://www.w3.org/2000/01/rdf-schema#label>",
                                "\"" + predicate_name + " [pharmgkb_vocabulary:" + predicate_name + "]\"@en")
@@ -305,7 +305,7 @@ class GenesTTLFactory(AbstractTTLFactory):
                                "<http://bio2rdf.org/pharmgkb_vocabulary:Resource>")
             self._write_triple(subject,
                                "<http://rdfs.org/ns/void#inDataset>",
-                               "<http://bio2rdf.org/pharmgkb_resource:bio2rdf.dataset.pharmgkb.R4>")
+                               self._DATASET_URI)
             self._write_triple(subject,
                                "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
                                "<http://bio2rdf.org/pharmgkb_vocabulary:Gene>")
@@ -438,7 +438,7 @@ class GenesTTLFactory(AbstractTTLFactory):
                                            "<http://bio2rdf.org/" + voc_id + "_vocabulary:Resource>")
                         self._write_triple(uri_in_voc_subject,
                                            "<http://rdfs.org/ns/void#inDataset>",
-                                           "<http://bio2rdf.org/pharmgkb_resource:bio2rdf.dataset.pharmgkb.R4>")
+                                           self._DATASET_URI)
 
                         if mapping_predicate == "owl:sameAs":
                             mapping_allowed = True
@@ -503,7 +503,7 @@ class GenesTTLFactory(AbstractTTLFactory):
                            "<http://bio2rdf.org/pharmgkb_vocabulary:Resource>")
         self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
                            "<http://rdfs.org/ns/void#inDataset>",
-                           "<http://bio2rdf.org/pharmgkb_resource:bio2rdf.dataset.pharmgkb.R4>")
+                           self._DATASET_URI)
         self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
                            "<http://www.w3.org/2000/01/rdf-schema#label>",
                            "\"" + voc_x_predicate.replace('-', ' ') + " [pharmgkb_vocabulary:" +

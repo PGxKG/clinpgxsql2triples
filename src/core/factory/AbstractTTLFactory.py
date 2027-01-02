@@ -5,6 +5,9 @@ __author__ = "Pierre Monnin"
 
 
 class AbstractTTLFactory:
+    # URI of the dataset, used as object of void:inDataset
+    _DATASET_URI = "<http://bio2rdf.org/pharmgkb_resource:bio2rdf.dataset.pharmgkb.R4>"
+
     def __init__(self, db_path, ttl_path):
         self._dbao = DBAccessObject(db_path)
         self._ttl_writer = TTLWriter(ttl_path)

@@ -229,7 +229,7 @@ class DrugsTTLFactory(AbstractTTLFactory):
                            "<http://bio2rdf.org/pharmgkb_vocabulary:Resource>")
         self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Drug>",
                            "<http://rdfs.org/ns/void#inDataset>",
-                           "<http://bio2rdf.org/pharmgkb_resource:bio2rdf.dataset.pharmgkb.R4>")
+                           self._DATASET_URI)
         self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Drug>",
                            "<http://www.w3.org/2000/01/rdf-schema#label>",
                            "\"PharmGKB Drug [pharmgkb_vocabulary:Drug]\"@en")
@@ -284,7 +284,7 @@ class DrugsTTLFactory(AbstractTTLFactory):
                                "<http://bio2rdf.org/pharmgkb_vocabulary:Resource>")
             self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
                                "<http://rdfs.org/ns/void#inDataset>",
-                               "<http://bio2rdf.org/pharmgkb_resource:bio2rdf.dataset.pharmgkb.R4>")
+                               self._DATASET_URI)
             self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
                                "<http://www.w3.org/2000/01/rdf-schema#label>",
                                "\"" + predicate_name + " [pharmgkb_vocabulary:" + predicate_name + "]\"@en")
@@ -324,7 +324,7 @@ class DrugsTTLFactory(AbstractTTLFactory):
                                "<http://bio2rdf.org/pharmgkb_vocabulary:Resource>")
             self._write_triple(subject,
                                "<http://rdfs.org/ns/void#inDataset>",
-                               "<http://bio2rdf.org/pharmgkb_resource:bio2rdf.dataset.pharmgkb.R4>")
+                               self._DATASET_URI)
             self._write_triple(subject,
                                "<http://www.w3.org/2000/01/rdf-schema#label>",
                                "\"" + name + " [pharmgkb:" + drug_pharmgkb_id + "]\"@en")
@@ -562,7 +562,7 @@ class DrugsTTLFactory(AbstractTTLFactory):
                            "<http://bio2rdf.org/pharmgkb_vocabulary:Resource>")
         self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
                            "<http://rdfs.org/ns/void#inDataset>",
-                           "<http://bio2rdf.org/pharmgkb_resource:bio2rdf.dataset.pharmgkb.R4>")
+                           self._DATASET_URI)
         self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
                            "<http://www.w3.org/2000/01/rdf-schema#label>",
                            "\"" + voc_x_predicate.replace('-', ' ') + " [pharmgkb_vocabulary:" +
