@@ -11,155 +11,133 @@ class GenesTTLFactory(AbstractTTLFactory):
             'voc_x_predicate': 'x-ncbigene',
             'voc_id': 'ncbigene',
             'write_definition': True,
-            'mapping_predicate': 'owl:sameAs',
-            'mapping_condition': ''
+            'mapping_predicate': 'owl:sameAs'
         },
         'ALFRED': {
             'voc_x_predicate': 'x-alfred',
             'voc_id': 'alfred',
             'write_definition': True,
-            'mapping_predicate': '',
-            'mapping_condition': ''
+            'mapping_predicate': ''
         },
         'Comparative Toxicogenomics Database': {
             'voc_x_predicate': 'x-ctd',
             'voc_id': 'ctd',
             'write_definition': True,
-            'mapping_predicate': 'owl:sameAs',
-            'mapping_condition': ''
+            'mapping_predicate': 'owl:sameAs'
         },
         'GO': {
             'voc_x_predicate': 'x-go',
             'voc_id': 'go',
             'write_definition': True,
-            'mapping_predicate': 'rdf:type',
-            'mapping_condition': ''
+            'mapping_predicate': 'rdf:type'
         },
         'Ensembl': {
             'voc_x_predicate': 'x-ensembl',
             'voc_id': 'ensembl',
             'write_definition': True,
-            'mapping_predicate': '',
-            'mapping_condition': ''
+            'mapping_predicate': ''
         },
         'GenAtlas': {
             'voc_x_predicate': 'x-genatlas',
             'voc_id': 'genatlas',
             'write_definition': True,
-            'mapping_predicate': '',
-            'mapping_condition': ''
+            'mapping_predicate': ''
         },
         'GenBank': {
             'voc_x_predicate': 'x-genbank',
             'voc_id': 'genbank',
             'write_definition': True,
-            'mapping_predicate': '',
-            'mapping_condition': ''
+            'mapping_predicate': ''
         },
         'GeneCard': {
             'voc_x_predicate': 'x-genecards',
             'voc_id': 'genecards',
             'write_definition': True,
-            'mapping_predicate': '',
-            'mapping_condition': ''
+            'mapping_predicate': ''
         },
         'HGNC': {
             'voc_x_predicate': 'x-hgnc',
             'voc_id': 'hgnc',
             'write_definition': True,
-            'mapping_predicate': '',
-            'mapping_condition': ''
+            'mapping_predicate': ''
         },
         'HuGE': {
             'voc_x_predicate': 'x-huge',
             'voc_id': 'huge',
             'write_definition': True,
-            'mapping_predicate': '',
-            'mapping_condition': ''
+            'mapping_predicate': ''
         },
         'HumanCyc Gene': {
             'voc_x_predicate': 'x-humancyc',
             'voc_id': 'humancyc',
             'write_definition': True,
-            'mapping_predicate': '',
-            'mapping_condition': ''
+            'mapping_predicate': ''
         },
         'ModBase': {
             'voc_x_predicate': 'x-modbase',
             'voc_id': 'modbase',
             'write_definition': True,
-            'mapping_predicate': '',
-            'mapping_condition': ''
+            'mapping_predicate': ''
         },
         'MutDB': {
             'voc_x_predicate': 'x-mutdb',
             'voc_id': 'mutdb',
             'write_definition': True,
-            'mapping_predicate': '',
-            'mapping_condition': ''
+            'mapping_predicate': ''
         },
         'OMIM': {
             'voc_x_predicate': 'x-omim',
             'voc_id': 'omim',
             'write_definition': True,
-            'mapping_predicate': '',
-            'mapping_condition': ''
+            'mapping_predicate': ''
         },
         'RefSeq DNA': {
             'voc_x_predicate': 'x-refseq',
             'voc_id': 'refseq',
             'write_definition': True,
-            'mapping_predicate': '',
-            'mapping_condition': ''
+            'mapping_predicate': ''
         },
         'RefSeq Protein': {
             'voc_x_predicate': 'x-refseq',
             'voc_id': 'refseq',
             'write_definition': False,
-            'mapping_predicate': '',
-            'mapping_condition': ''
+            'mapping_predicate': ''
         },
         'RefSeq RNA': {
             'voc_x_predicate': 'x-refseq',
             'voc_id': 'refseq',
             'write_definition': False,
-            'mapping_predicate': '',
-            'mapping_condition': ''
+            'mapping_predicate': ''
         },
         'UCSC Genome Browser': {
             'voc_x_predicate': 'x-refseq',
             'voc_id': 'refseq',
             'write_definition': False,
-            'mapping_predicate': '',
-            'mapping_condition': ''
+            'mapping_predicate': ''
         },
         'UniProtKB': {
             'voc_x_predicate': 'x-uniprot',
             'voc_id': 'uniprot',
             'write_definition': True,
-            'mapping_predicate': '',
-            'mapping_condition': ''
+            'mapping_predicate': ''
         },
         'IUPHAR Receptor': {
             'voc_x_predicate': 'x-iupharreceptor',
             'voc_id': 'iuphar.receptor',
             'write_definition': True,
-            'mapping_predicate': '',
-            'mapping_condition': ''
+            'mapping_predicate': ''
         },
         'PharmVar Gene': {
             'voc_x_predicate': 'x-pharmvar',
             'voc_id': 'pharmvar',
             'write_definition': True,
-            'mapping_predicate': '',
-            'mapping_condition': ''
+            'mapping_predicate': ''
         },
         'URL': {
             'voc_x_predicate': 'x-webresource',
             'voc_id': '',
             'write_definition': True,
-            'mapping_predicate': '',
-            'mapping_condition': ''
+            'mapping_predicate': ''
         }
     }
 
@@ -304,39 +282,21 @@ class GenesTTLFactory(AbstractTTLFactory):
                         self._write_type(uri_in_voc_subject, "<http://bio2rdf.org/" + voc_id + "_vocabulary:Resource>")
 
                         if mapping_predicate == "owl:sameAs":
-                            mapping_allowed = True
-                            mapping_condition = GenesTTLFactory._cross_references_sources[t[0]]['mapping_condition']
-
-                            if mapping_condition == 'uniqueness':
-                                mapping_allowed = self._check_cross_ref_uniqueness(t[0], t[1])
-                                if not mapping_allowed:
-                                    logger.warning("Cross-reference toward " + str(t[0]) + " / " + str(t[1]) + " is "
-                                                   "not unique. owl:sameAs link was not added for PharmGKB Gene " +
-                                                   str(gene_pharmgkb_id))
-
-                            if mapping_allowed:
-                                self._write_triple(subject,
-                                                   "<http://www.w3.org/2002/07/owl#sameAs>",
-                                                   uri_in_voc_subject)
-                                self._write_triple(uri_in_voc_subject,
-                                                   "<http://www.w3.org/2002/07/owl#sameAs>",
-                                                   subject)
-                                self._write_triple(subject,
-                                                   "<http://www.w3.org/2002/07/owl#sameAs>",
-                                                   "<http://identifiers.org/" + voc_id + "/" + id_in_voc + ">")
-                                self._write_triple("<http://identifiers.org/" + voc_id + "/" + id_in_voc + ">",
-                                                   "<http://www.w3.org/2002/07/owl#sameAs>",
-                                                   subject)
+                            self._write_triple(subject,
+                                               "<http://www.w3.org/2002/07/owl#sameAs>",
+                                               uri_in_voc_subject)
+                            self._write_triple(uri_in_voc_subject,
+                                               "<http://www.w3.org/2002/07/owl#sameAs>",
+                                               subject)
+                            self._write_triple(subject,
+                                               "<http://www.w3.org/2002/07/owl#sameAs>",
+                                               "<http://identifiers.org/" + voc_id + "/" + id_in_voc + ">")
+                            self._write_triple("<http://identifiers.org/" + voc_id + "/" + id_in_voc + ">",
+                                               "<http://www.w3.org/2002/07/owl#sameAs>",
+                                               subject)
 
                         elif mapping_predicate == "rdf:type":
                             self._write_type(subject, uri_in_voc_subject)
-
-    def _check_cross_ref_uniqueness(self, cross_reference_source, cross_reference_id):
-        rows = self._query_db('SELECT COUNT(DISTINCT pharmgkb_id) '
-                              'FROM genes_cross_references '
-                              'WHERE cross_reference_source = "' + cross_reference_source + '" '
-                              'AND cross_reference_id = "' + cross_reference_id + '"')
-        return rows[0][0] == 1
 
     def _write_cross_references_predicate_declarations(self):
         for source in GenesTTLFactory._cross_references_sources.values():
