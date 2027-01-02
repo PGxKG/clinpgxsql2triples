@@ -192,7 +192,19 @@ class DrugsTTLFactory(AbstractTTLFactory):
         "trade_name",
         "brand_mixture",
         "smiles",
-        "inchi"
+        "inchi",
+        "dosing_guidelines",
+        "clinical_annotation_count",
+        "variant_annotation_count",
+        "pathway_count",
+        "top_clinical_annotation_level",
+        "top_fda_label_testing_level",
+        "top_any_drug_label_testing_level",
+        "label_has_dosing_info",
+        "top_cpic_pairs_level",
+        "fda_label_has_prescribing_info",
+        "in_fda_pgx_association_sections",
+        "dosing_guideline_source"
     ]
 
     def __init__(self, db_path, ttl_path):
@@ -296,7 +308,12 @@ class DrugsTTLFactory(AbstractTTLFactory):
                                "<http://www.w3.org/2002/07/owl#DatatypeProperty>")
 
     def _write_drugs(self, logger):
-        rows_drugs = self._query_db('SELECT DISTINCT * FROM chemicals')
+        rows_drugs = self._query_db('SELECT DISTINCT pharmgkb_id, name, smiles, inchi, dosing_guidelines, ' +
+                                    'clinical_annotation_count, variant_annotation_count, pathway_count, ' +
+                                    'top_clinical_annotation_level, top_fda_label_testing_level, ' +
+                                    'top_any_drug_label_testing_level, label_has_dosing_info, ' +
+                                    'top_cpic_pairs_level, fda_label_has_prescribing_info, ' +
+                                    'in_fda_pgx_association_sections FROM chemicals')
 
         unknown_ext_vocabularies = set()
         unknown_cross_ref_sources = set()
@@ -344,6 +361,36 @@ class DrugsTTLFactory(AbstractTTLFactory):
                 self._write_triple(subject,
                                    "<http://bio2rdf.org/pharmgkb_vocabulary:inchi>",
                                    "\"" + self._escape(r[3]) + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
+
+            # Writing guidelines, annotations, and labels information
+            for predicate_name, value, datatype in [
+                ("dosing_guidelines", self._sql_boolean_to_yes_no(r[4]), "string"),
+                ("clinical_annotation_count", r[5], "integer"),
+                ("variant_annotation_count", r[6], "integer"),
+                ("pathway_count", r[7], "integer"),
+                ("top_clinical_annotation_level", r[8], "string"),
+                ("top_fda_label_testing_level", r[9], "string"),
+                ("top_any_drug_label_testing_level", r[10], "string"),
+                ("label_has_dosing_info", self._sql_boolean_to_yes_no(r[11]), "string"),
+                ("top_cpic_pairs_level", r[12], "string"),
+                ("fda_label_has_prescribing_info", self._sql_boolean_to_yes_no(r[13]), "string"),
+                ("in_fda_pgx_association_sections", r[14], "string")
+            ]:
+                if value != "":
+                    self._write_triple(subject,
+                                       "<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
+                                       "\"" + self._escape(value) + "\"^^<http://www.w3.org/2001/XMLSchema#" +
+                                       datatype + ">")
+
+            # Writing dosing guideline sources
+            rows_guideline_sources = self._query_db('SELECT DISTINCT dosing_guideline_source ' +
+                                                    'FROM chemicals_dosing_guideline_sources ' +
+                                                    'WHERE pharmgkb_id = \"' + drug_pharmgkb_id + '\"')
+            predicate = "<http://bio2rdf.org/pharmgkb_vocabulary:dosing_guideline_source>"
+            for t in rows_guideline_sources:
+                self._write_triple(subject,
+                                   predicate,
+                                   "\"" + self._escape(t[0]) + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
 
             # Writing generic names
             rows_generic_names = self._query_db('SELECT DISTINCT generic_name FROM chemicals_generic_names ' +

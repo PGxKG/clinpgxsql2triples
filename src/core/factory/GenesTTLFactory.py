@@ -482,10 +482,3 @@ class GenesTTLFactory(AbstractTTLFactory):
             if GenesTTLFactory._cross_references_sources[cross_ref_source]['write_definition']:
                 self._declare_x_predicate(
                     GenesTTLFactory._cross_references_sources[cross_ref_source]['voc_x_predicate'])
-
-    @staticmethod
-    def _sql_boolean_to_yes_no(sql_bool):
-        if sql_bool:
-            return "Yes"
-        else:
-            return "No"

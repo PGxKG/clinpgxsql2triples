@@ -11,12 +11,7 @@ are typed as ``pharmgkb_vocabulary:Drug``. Their types in ClinPGx (e.g., "Drug",
 
 ## Fields from SQL that are not added in TTL
 
-* ``dosing_guidelines`` from ``chemicals`` table
-* ``clinical_annotation_count``, ``variant_annotation_count``, ``pathway_count``, and ``vip_count`` from ``chemicals`` table
-* ``top_clinical_annotation_level``, ``top_fda_label_testing_level``, ``top_any_drug_label_testing_level``, and 
-``top_cpic_pairs_level`` from ``chemicals`` table
-* ``label_has_dosing_info``, ``fda_label_has_prescribing_info``, and ``in_fda_pgx_association_sections`` from ``chemicals`` table
-* ``dosing_guideline_source`` from ``chemicals_dosing_guideline_sources`` table
+* ``vip_count`` from ``chemicals`` table (not available in ClinPGx, 0 for all chemicals)
 
 ## Composition of the TTL file
 
@@ -56,6 +51,18 @@ At the beginning of the file, all metadata is described:
 * brand_mixture
 * smiles
 * inchi
+* dosing_guidelines
+* clinical_annotation_count
+* variant_annotation_count
+* pathway_count
+* top_clinical_annotation_level
+* top_fda_label_testing_level
+* top_any_drug_label_testing_level
+* label_has_dosing_info
+* top_cpic_pairs_level
+* fda_label_has_prescribing_info
+* in_fda_pgx_association_sections
+* dosing_guideline_source
 
 #### Predicate declaration
 
@@ -166,6 +173,29 @@ A drug can have a SMILES and an InChI. If they are available (SMILES, INCHI), th
 ```
 <http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:smiles> "SMILES"^^<http://www.w3.org/2001/XMLSchema#string>.
 <http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:inchi> "INCHI"^^<http://www.w3.org/2001/XMLSchema#string>.
+```
+
+A drug also has information about its guidelines, annotations, and labels. The following triples are generated if the value
+is not empty (``dosing_guidelines``, ``label_has_dosing_info``, and ``fda_label_has_prescribing_info`` are "Yes" or "No"):
+
+```
+<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:dosing_guidelines> "DOSING_GUIDELINES"^^<http://www.w3.org/2001/XMLSchema#string>.
+<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:clinical_annotation_count> "CLINICAL_ANNOTATION_COUNT"^^<http://www.w3.org/2001/XMLSchema#integer>.
+<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:variant_annotation_count> "VARIANT_ANNOTATION_COUNT"^^<http://www.w3.org/2001/XMLSchema#integer>.
+<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:pathway_count> "PATHWAY_COUNT"^^<http://www.w3.org/2001/XMLSchema#integer>.
+<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:top_clinical_annotation_level> "TOP_CLINICAL_ANNOTATION_LEVEL"^^<http://www.w3.org/2001/XMLSchema#string>.
+<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:top_fda_label_testing_level> "TOP_FDA_LABEL_TESTING_LEVEL"^^<http://www.w3.org/2001/XMLSchema#string>.
+<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:top_any_drug_label_testing_level> "TOP_ANY_DRUG_LABEL_TESTING_LEVEL"^^<http://www.w3.org/2001/XMLSchema#string>.
+<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:label_has_dosing_info> "LABEL_HAS_DOSING_INFO"^^<http://www.w3.org/2001/XMLSchema#string>.
+<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:top_cpic_pairs_level> "TOP_CPIC_PAIRS_LEVEL"^^<http://www.w3.org/2001/XMLSchema#string>.
+<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:fda_label_has_prescribing_info> "FDA_LABEL_HAS_PRESCRIBING_INFO"^^<http://www.w3.org/2001/XMLSchema#string>.
+<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:in_fda_pgx_association_sections> "IN_FDA_PGX_ASSOCIATION_SECTIONS"^^<http://www.w3.org/2001/XMLSchema#string>.
+```
+
+A drug can have multiple dosing guideline sources. For each one (DOSING_GUIDELINE_SOURCE), the following triple is generated:
+
+```
+<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:dosing_guideline_source> "DOSING_GUIDELINE_SOURCE"^^<http://www.w3.org/2001/XMLSchema#string>.
 ```
 
 A drug can have multiple generic names. For each one (GENERIC_NAME), the following triple is generated:

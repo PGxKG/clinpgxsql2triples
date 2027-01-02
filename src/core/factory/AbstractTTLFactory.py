@@ -23,6 +23,13 @@ class AbstractTTLFactory:
         # Escape the characters that are not allowed as is in a TTL string
         return str(text).replace("\\", "\\\\").replace("\"", "\\\"")
 
+    @staticmethod
+    def _sql_boolean_to_yes_no(sql_bool):
+        if sql_bool:
+            return "Yes"
+        else:
+            return "No"
+
     def _declare_x_predicate(self, voc_x_predicate):
         self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
                            "<http://purl.org/dc/terms/identifier>",
