@@ -94,6 +94,7 @@ For a predicate PREDICATE, the following triples are generated:
 | UCSC Genome Browser | x-refseq | refseq | |
 | UniProtKB | x-uniprot | uniprot | |
 | IUPHAR Receptor | x-iupharreceptor | iuphar.receptor | |
+| PharmVar Gene | x-pharmvar | pharmvar | |
 | URL | x-webresource | | |
 
 Every other cross references source will not be added to the file.

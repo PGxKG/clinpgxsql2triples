@@ -147,6 +147,13 @@ class GenesTTLFactory(AbstractTTLFactory):
             'mapping_predicate': '',
             'mapping_condition': ''
         },
+        'PharmVar Gene': {
+            'voc_x_predicate': 'x-pharmvar',
+            'voc_id': 'pharmvar',
+            'write_definition': True,
+            'mapping_predicate': '',
+            'mapping_condition': ''
+        },
         'URL': {
             'voc_x_predicate': 'x-webresource',
             'voc_id': '',
