@@ -100,11 +100,11 @@ Every other cross references source will not be added to the file.
 
 #### Declaration
 
-For a cross references source with X-REF-PRED and SOURCE-ID (except Web Resource), the following triples are generated:
+For a cross references source with X-REF-PRED and SOURCE-ID, the following triples are generated:
 
 ```
 <http://bio2rdf.org/pharmgkb_vocabulary:X-REF-PRED> <http://purl.org/dc/terms/identifier> "pharmgkb_vocabulary:X-REF-PRED"^^<http://www.w3.org/2001/XMLSchema#string>.
-<http://bio2rdf.org/pharmgkb_vocabulary:X-REF-PRED <http://bio2rdf.org/bio2rdf_vocabulary:namespace> "pharmgkb_vocabulary"^^<http://www.w3.org/2001/XMLSchema#string>.
+<http://bio2rdf.org/pharmgkb_vocabulary:X-REF-PRED> <http://bio2rdf.org/bio2rdf_vocabulary:namespace> "pharmgkb_vocabulary"^^<http://www.w3.org/2001/XMLSchema#string>.
 <http://bio2rdf.org/pharmgkb_vocabulary:X-REF-PRED> <http://bio2rdf.org/bio2rdf_vocabulary:identifier> "X-REF-PRED"^^<http://www.w3.org/2001/XMLSchema#string>.
 <http://bio2rdf.org/pharmgkb_vocabulary:X-REF-PRED> <http://bio2rdf.org/bio2rdf_vocabulary:uri> "http://bio2rdf.org/pharmgkb_vocabulary:X-REF-PRED"^^<http://www.w3.org/2001/XMLSchema#string>.
 <http://bio2rdf.org/pharmgkb_vocabulary:X-REF-PRED> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://bio2rdf.org/pharmgkb_vocabulary:Resource>.
@@ -112,6 +112,13 @@ For a cross references source with X-REF-PRED and SOURCE-ID (except Web Resource
 <http://bio2rdf.org/pharmgkb_vocabulary:X-REF-PRED> <http://www.w3.org/2000/01/rdf-schema#label> "x SOURCE-ID [pharmgkb_vocabulary:X-REF-PRED]"@en.
 <http://bio2rdf.org/pharmgkb_vocabulary:X-REF-PRED> <http://purl.org/dc/terms/title> "x SOURCE-ID"@en.
 <http://bio2rdf.org/pharmgkb_vocabulary:X-REF-PRED> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>.
+```
+
+The predicate used for the links back to PharmGKB is also declared (except for Web Resource, as there are no such links):
+
+```
+<http://bio2rdf.org/SOURCE-ID_vocabulary:x-pharmgkb> <http://www.w3.org/2000/01/rdf-schema#label> "x pharmgkb [SOURCE-ID_vocabulary:x-pharmgkb]"@en.
+<http://bio2rdf.org/SOURCE-ID_vocabulary:x-pharmgkb> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty>.
 ```
 
 ### Genes data
@@ -179,14 +186,14 @@ _For Web Resources_:
 (EXT_ID is usually the URL)
 
 ```
-<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:x-webresource> <webresource:EXT_ID>.
+<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:x-webresource> <EXT_ID>.
 ```
 
 _For all others_:
 
 ```
 <http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:X-REF> <http://bio2rdf.org/CSS:EXT_ID>.
-<http://bio2rdf.org/CSS:EXT_ID> <http://bio2rdf.org/CSS_vocabulary:x-pharmgkb> <http://bio2rdf.org/pharmgkb:ID>
+<http://bio2rdf.org/CSS:EXT_ID> <http://bio2rdf.org/CSS_vocabulary:x-pharmgkb> <http://bio2rdf.org/pharmgkb:ID>.
 <http://bio2rdf.org/CSS:EXT_ID> <http://purl.org/dc/terms/identifier> "CSS:EXT_ID"^^<http://www.w3.org/2001/XMLSchema#string>.
 <http://bio2rdf.org/CSS:EXT_ID> <http://bio2rdf.org/bio2rdf_vocabulary:namespace> "CSS"^^<http://www.w3.org/2001/XMLSchema#string>.
 <http://bio2rdf.org/CSS:EXT_ID> <http://bio2rdf.org/bio2rdf_vocabulary:identifier> "EXT_ID"^^<http://www.w3.org/2001/XMLSchema#string>.
@@ -195,7 +202,6 @@ _For all others_:
 <http://bio2rdf.org/CSS:EXT_ID> <http://www.w3.org/2002/07/owl#sameAs> <http://identifiers.org/CSS/EXT_ID>.
 <http://identifiers.org/CSS/EXT_ID> <http://www.w3.org/2002/07/owl#sameAs> <http://bio2rdf.org/CSS:EXT_ID>.
 <http://bio2rdf.org/CSS:EXT_ID> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://bio2rdf.org/CSS_vocabulary:Resource>.
-<http://bio2rdf.org/CSS:EXT_ID> <http://rdfs.org/ns/void#inDataset> <http://bio2rdf.org/pharmgkb_resource:bio2rdf.dataset.pharmgkb.R4>.
 ```
 
 If the mapping predicate associated to the cross-reference source is ``owl:sameAs`` the following triples are generated:

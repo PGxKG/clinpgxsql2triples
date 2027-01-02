@@ -150,7 +150,7 @@ class GenesTTLFactory(AbstractTTLFactory):
         'URL': {
             'voc_x_predicate': 'x-webresource',
             'voc_id': '',
-            'write_definition': False,
+            'write_definition': True,
             'mapping_predicate': '',
             'mapping_condition': ''
         }
@@ -188,7 +188,7 @@ class GenesTTLFactory(AbstractTTLFactory):
                                     'chromosomal_stop_grch37, chromosomal_start_grch38, chromosomal_stop_grch38, ' +
                                     'name, symbol FROM genes')
 
-        unknown_cross_ref_sources = {}
+        unknown_cross_ref_sources = set()
         for r in tqdm.tqdm(rows_genes):
             gene_pharmgkb_id = str(r[0])
             subject = "<http://bio2rdf.org/pharmgkb:" + gene_pharmgkb_id + ">"
@@ -242,7 +242,7 @@ class GenesTTLFactory(AbstractTTLFactory):
                     if t[0] not in unknown_cross_ref_sources:
                         logger.warning(t[0] + " was used as cross reference but unknown. Involved statements " +
                                        "were not imported.")
-                        unknown_cross_ref_sources[t[0]] = True
+                        unknown_cross_ref_sources.add(t[0])
                 else:
                     voc_x_predicate = GenesTTLFactory._cross_references_sources[t[0]]['voc_x_predicate']
                     voc_id = GenesTTLFactory._cross_references_sources[t[0]]['voc_id']
@@ -279,7 +279,8 @@ class GenesTTLFactory(AbstractTTLFactory):
                                            "\"" + short_id_in_voc + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
                         self._write_triple(uri_in_voc_subject,
                                            "<http://bio2rdf.org/bio2rdf_vocabulary:uri>",
-                                           "\"" + uri_in_voc_subject + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
+                                           "\"http://bio2rdf.org/" + voc_id + ":" + short_id_in_voc +
+                                           "\"^^<http://www.w3.org/2001/XMLSchema#string>")
                         self._write_triple(uri_in_voc_subject,
                                            "<http://bio2rdf.org/bio2rdf_vocabulary:x-identifiers.org>",
                                            "<http://identifiers.org/" + voc_id + "/" + id_in_voc + ">")
@@ -290,9 +291,6 @@ class GenesTTLFactory(AbstractTTLFactory):
                                            "<http://www.w3.org/2002/07/owl#sameAs>",
                                            uri_in_voc_subject)
                         self._write_type(uri_in_voc_subject, "<http://bio2rdf.org/" + voc_id + "_vocabulary:Resource>")
-                        self._write_triple(uri_in_voc_subject,
-                                           "<http://rdfs.org/ns/void#inDataset>",
-                                           self._DATASET_URI)
 
                         if mapping_predicate == "owl:sameAs":
                             mapping_allowed = True
@@ -330,7 +328,9 @@ class GenesTTLFactory(AbstractTTLFactory):
         return rows[0][0] == 1
 
     def _write_cross_references_predicate_declarations(self):
-        for cross_ref_source in GenesTTLFactory._cross_references_sources:
-            if GenesTTLFactory._cross_references_sources[cross_ref_source]['write_definition']:
-                self._declare_x_predicate(
-                    GenesTTLFactory._cross_references_sources[cross_ref_source]['voc_x_predicate'])
+        for source in GenesTTLFactory._cross_references_sources.values():
+            if source['write_definition']:
+                self._declare_x_predicate(source['voc_x_predicate'])
+
+                if source['voc_id'] != '':
+                    self._declare_x_pharmgkb_predicate(source['voc_id'])
