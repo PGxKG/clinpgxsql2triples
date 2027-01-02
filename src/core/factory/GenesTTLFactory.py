@@ -204,12 +204,9 @@ class GenesTTLFactory(AbstractTTLFactory):
         self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Gene>",
                            "<http://rdfs.org/ns/void#inDataset>",
                            self._DATASET_URI)
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Gene>",
-                           "<http://www.w3.org/2000/01/rdf-schema#label>",
-                           "\"PharmGKB Gene [pharmgkb_vocabulary:Gene]\"@en")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Gene>",
-                           "<http://purl.org/dc/terms/title>",
-                           "\"PharmGKB Gene\"@en")
+        self._write_label_and_title("<http://bio2rdf.org/pharmgkb_vocabulary:Gene>",
+                                    "pharmgkb_vocabulary:Gene",
+                                    "PharmGKB Gene")
         self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:namespace>",
                            "<http://www.w3.org/2000/01/rdf-schema#label>",
                            "\"Bio2RDF namespace\"")
@@ -265,12 +262,9 @@ class GenesTTLFactory(AbstractTTLFactory):
             self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
                                "<http://rdfs.org/ns/void#inDataset>",
                                self._DATASET_URI)
-            self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
-                               "<http://www.w3.org/2000/01/rdf-schema#label>",
-                               "\"" + predicate_name + " [pharmgkb_vocabulary:" + predicate_name + "]\"@en")
-            self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
-                               "<http://purl.org/dc/terms/title>",
-                               "\"" + predicate_name + "\"@en")
+            self._write_label_and_title("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
+                                        "pharmgkb_vocabulary:" + predicate_name,
+                                        predicate_name)
             self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
                                "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
                                "<http://www.w3.org/2002/07/owl#DatatypeProperty>")
@@ -334,27 +328,18 @@ class GenesTTLFactory(AbstractTTLFactory):
                 self._write_literal(subject, predicate_name, value, datatype)
 
             # Writing label, title, and alternate names
-            self._write_triple(subject,
-                               "<http://www.w3.org/2000/01/rdf-schema#label>",
-                               "\"" + self._escape(r[8]) + " [pharmgkb:" + gene_pharmgkb_id + "]\"@en")
-            self._write_triple(subject,
-                               "<http://purl.org/dc/terms/title>",
-                               "\"" + self._escape(r[8]) + "\"@en")
+            self._write_label_and_title(subject, "pharmgkb:" + gene_pharmgkb_id, r[8])
 
             rows_alternate_names = self._query_db('SELECT DISTINCT alternate_name FROM genes_alternate_names ' +
                                                   'WHERE pharmgkb_id = "' + gene_pharmgkb_id + '"')
             for t in rows_alternate_names:
-                self._write_triple(subject,
-                                   "<http://bio2rdf.org/pharmgkb_vocabulary:alternate-name>",
-                                   "\"" + self._escape(t[0]) + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
+                self._write_literal(subject, "alternate-name", t[0], "string")
 
             # Writing alternate symbols
             rows_alternate_symbols = self._query_db('SELECT DISTINCT alternate_symbol FROM genes_alternate_symbols ' +
                                                     'WHERE pharmgkb_id = "' + gene_pharmgkb_id + '"')
             for t in rows_alternate_symbols:
-                self._write_triple(subject,
-                                   "<http://bio2rdf.org/pharmgkb_vocabulary:alternate-symbol>",
-                                   "\"" + self._escape(t[0]) + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
+                self._write_literal(subject, "alternate-symbol", t[0], "string")
 
             # Writing cross references
             rows_cross_references = self._query_db('SELECT DISTINCT cross_reference_source, cross_reference_id ' +

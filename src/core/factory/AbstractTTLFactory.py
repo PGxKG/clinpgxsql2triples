@@ -25,6 +25,14 @@ class AbstractTTLFactory:
                                "<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
                                "\"" + self._escape(value) + "\"^^<http://www.w3.org/2001/XMLSchema#" + datatype + ">")
 
+    def _write_label_and_title(self, subject, identifier, name):
+        self._write_triple(subject,
+                           "<http://www.w3.org/2000/01/rdf-schema#label>",
+                           "\"" + self._escape(name) + " [" + identifier + "]\"@en")
+        self._write_triple(subject,
+                           "<http://purl.org/dc/terms/title>",
+                           "\"" + self._escape(name) + "\"@en")
+
     @staticmethod
     def _escape(text):
         # Escape the characters that are not allowed as is in a TTL string
@@ -60,13 +68,9 @@ class AbstractTTLFactory:
         self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
                            "<http://rdfs.org/ns/void#inDataset>",
                            self._DATASET_URI)
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
-                           "<http://www.w3.org/2000/01/rdf-schema#label>",
-                           "\"" + voc_x_predicate.replace('-', ' ') + " [pharmgkb_vocabulary:" +
-                           voc_x_predicate + "]\"@en")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
-                           "<http://purl.org/dc/terms/title>",
-                           "\"" + voc_x_predicate.replace('-', ' ') + "\"@en")
+        self._write_label_and_title("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
+                                    "pharmgkb_vocabulary:" + voc_x_predicate,
+                                    voc_x_predicate.replace('-', ' '))
         self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
                            "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
                            "<http://www.w3.org/2002/07/owl#ObjectProperty>")

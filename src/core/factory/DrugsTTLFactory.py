@@ -242,12 +242,9 @@ class DrugsTTLFactory(AbstractTTLFactory):
         self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Drug>",
                            "<http://rdfs.org/ns/void#inDataset>",
                            self._DATASET_URI)
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Drug>",
-                           "<http://www.w3.org/2000/01/rdf-schema#label>",
-                           "\"PharmGKB Drug [pharmgkb_vocabulary:Drug]\"@en")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Drug>",
-                           "<http://purl.org/dc/terms/title>",
-                           "\"PharmGKB Drug\"@en")
+        self._write_label_and_title("<http://bio2rdf.org/pharmgkb_vocabulary:Drug>",
+                                    "pharmgkb_vocabulary:Drug",
+                                    "PharmGKB Drug")
         self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:namespace>",
                            "<http://www.w3.org/2000/01/rdf-schema#label>",
                            "\"Bio2RDF namespace\"")
@@ -297,12 +294,9 @@ class DrugsTTLFactory(AbstractTTLFactory):
             self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
                                "<http://rdfs.org/ns/void#inDataset>",
                                self._DATASET_URI)
-            self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
-                               "<http://www.w3.org/2000/01/rdf-schema#label>",
-                               "\"" + predicate_name + " [pharmgkb_vocabulary:" + predicate_name + "]\"@en")
-            self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
-                               "<http://purl.org/dc/terms/title>",
-                               "\"" + predicate_name + "\"@en")
+            self._write_label_and_title("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
+                                        "pharmgkb_vocabulary:" + predicate_name,
+                                        predicate_name)
             self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
                                "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
                                "<http://www.w3.org/2002/07/owl#DatatypeProperty>")
@@ -319,7 +313,6 @@ class DrugsTTLFactory(AbstractTTLFactory):
         unknown_cross_ref_sources = set()
         for r in tqdm.tqdm(rows_drugs):
             drug_pharmgkb_id = str(r[0])
-            name = self._escape(r[1])
             subject = "<http://bio2rdf.org/pharmgkb:" + drug_pharmgkb_id + ">"
 
             # Writing ids and names
@@ -342,28 +335,15 @@ class DrugsTTLFactory(AbstractTTLFactory):
             self._write_triple(subject,
                                "<http://rdfs.org/ns/void#inDataset>",
                                self._DATASET_URI)
-            self._write_triple(subject,
-                               "<http://www.w3.org/2000/01/rdf-schema#label>",
-                               "\"" + name + " [pharmgkb:" + drug_pharmgkb_id + "]\"@en")
-            self._write_triple(subject,
-                               "<http://purl.org/dc/terms/title>",
-                               "\"" + name + "\"@en")
+            self._write_label_and_title(subject, "pharmgkb:" + drug_pharmgkb_id, r[1])
             self._write_triple(subject,
                                "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
                                "<http://bio2rdf.org/pharmgkb_vocabulary:Drug>")
 
-            # Writing SMILES and InChI
-            if r[2]:
-                self._write_triple(subject,
-                                   "<http://bio2rdf.org/pharmgkb_vocabulary:smiles>",
-                                   "\"" + self._escape(r[2]) + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
-            if r[3]:
-                self._write_triple(subject,
-                                   "<http://bio2rdf.org/pharmgkb_vocabulary:inchi>",
-                                   "\"" + self._escape(r[3]) + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
-
-            # Writing guidelines, annotations, and labels information
+            # Writing SMILES, InChI, guidelines, annotations, and labels information
             for predicate_name, value, datatype in [
+                ("smiles", r[2], "string"),
+                ("inchi", r[3], "string"),
                 ("dosing_guidelines", self._sql_boolean_to_xsd_boolean(r[4]), "boolean"),
                 ("clinical_annotation_count", r[5], "integer"),
                 ("variant_annotation_count", r[6], "integer"),
@@ -382,47 +362,32 @@ class DrugsTTLFactory(AbstractTTLFactory):
             rows_guideline_sources = self._query_db('SELECT DISTINCT dosing_guideline_source ' +
                                                     'FROM chemicals_dosing_guideline_sources ' +
                                                     'WHERE pharmgkb_id = \"' + drug_pharmgkb_id + '\"')
-            predicate = "<http://bio2rdf.org/pharmgkb_vocabulary:dosing_guideline_source>"
             for t in rows_guideline_sources:
-                self._write_triple(subject,
-                                   predicate,
-                                   "\"" + self._escape(t[0]) + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
+                self._write_literal(subject, "dosing_guideline_source", t[0], "string")
 
             # Writing generic names
             rows_generic_names = self._query_db('SELECT DISTINCT generic_name FROM chemicals_generic_names ' +
                                                 'WHERE pharmgkb_id = \"' + drug_pharmgkb_id + '\"')
-            predicate = "<http://bio2rdf.org/pharmgkb_vocabulary:generic_name>"
             for t in rows_generic_names:
-                self._write_triple(subject,
-                                   predicate,
-                                   "\"" + self._escape(t[0]) + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
+                self._write_literal(subject, "generic_name", t[0], "string")
 
             # Writing trade names
             rows_trade_names = self._query_db('SELECT DISTINCT trade_name FROM chemicals_trade_names ' +
                                               'WHERE pharmgkb_id = \"' + drug_pharmgkb_id + '\"')
-            predicate = "<http://bio2rdf.org/pharmgkb_vocabulary:trade_name>"
             for t in rows_trade_names:
-                self._write_triple(subject,
-                                   predicate,
-                                   "\"" + self._escape(t[0]) + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
+                self._write_literal(subject, "trade_name", t[0], "string")
 
             # Writing brand mixtures
             rows_brand_mixtures = self._query_db('SELECT DISTINCT brand_mixture FROM chemicals_brand_mixtures ' +
                                                  'WHERE pharmgkb_id = \"' + drug_pharmgkb_id + '\"')
-            predicate = "<http://bio2rdf.org/pharmgkb_vocabulary:brand_mixture>"
             for t in rows_brand_mixtures:
-                self._write_triple(subject,
-                                   predicate,
-                                   "\"" + self._escape(t[0]) + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
+                self._write_literal(subject, "brand_mixture", t[0], "string")
 
             # Writing types
             rows_types = self._query_db('SELECT DISTINCT type FROM chemicals_types ' +
                                         'WHERE pharmgkb_id = \"' + drug_pharmgkb_id + '\"')
-            predicate = "<http://bio2rdf.org/pharmgkb_vocabulary:drug_class>"
             for t in rows_types:
-                self._write_triple(subject,
-                                   predicate,
-                                   "\"" + str(t[0]) + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
+                self._write_literal(subject, "drug_class", t[0], "string")
 
             # Writing external vocabularies
             rows_external_vocabularies = self._query_db('SELECT DISTINCT vocabulary_source, vocabulary_id ' +
