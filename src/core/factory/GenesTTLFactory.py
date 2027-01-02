@@ -249,6 +249,10 @@ class GenesTTLFactory(AbstractTTLFactory):
                     mapping_predicate = GenesTTLFactory._cross_references_sources[t[0]]['mapping_predicate']
                     id_in_voc = str(t[1])
 
+                    # HGNC IDs are given as HGNC:100 but both Bio2RDF and identifiers.org use 100
+                    if voc_id == "hgnc":
+                        id_in_voc = id_in_voc.replace("HGNC:", "")
+
                     if voc_id != "go":
                         short_id_in_voc = id_in_voc
                     else:

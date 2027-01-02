@@ -191,6 +191,8 @@ _For Web Resources_:
 
 _For all others_:
 
+(HGNC IDs are given as ``HGNC:100``. The ``HGNC:`` prefix is removed from EXT_ID)
+
 ```
 <http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:X-REF> <http://bio2rdf.org/CSS:EXT_ID>.
 <http://bio2rdf.org/CSS:EXT_ID> <http://bio2rdf.org/CSS_vocabulary:x-pharmgkb> <http://bio2rdf.org/pharmgkb:ID>.
