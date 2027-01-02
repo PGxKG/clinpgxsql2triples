@@ -3,6 +3,7 @@ import logging
 import os
 
 from core.factory.DrugsTTLFactory import DrugsTTLFactory
+from core.factory.GenesTTLFactory import GenesTTLFactory
 from core.io.TqdmLoggingHandler import TqdmLoggingHandler
 
 __author__ = "Pierre Monnin"
@@ -25,6 +26,11 @@ def main():
     logging.info("Generating drugs TTL")
     drugs_ttl_factory = DrugsTTLFactory(args.db, os.path.join(args.output, "pharmgkb_drugs.ttl"))
     drugs_ttl_factory.generate_ttl(logger)
+
+    # Genes TTL generation
+    logging.info("Generating genes TTL")
+    genes_ttl_factory = GenesTTLFactory(args.db, os.path.join(args.output, "pharmgkb_genes.ttl"))
+    genes_ttl_factory.generate_ttl(logger)
 
 
 if __name__ == '__main__':
