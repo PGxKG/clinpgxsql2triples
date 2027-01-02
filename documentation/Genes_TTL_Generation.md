@@ -156,14 +156,15 @@ Resulting in the following triples being generated:
 
 The triples for the chromosome and the positions are only generated if the value is not empty.
 
-A gene (ID) can have multiple alternate names. For each alternate name ALTERNATE_NAME, the following triple is generated:
+A gene (ID) can have multiple alternate names. For each alternate name ALTERNATE_NAME different from NAME, the following 
+triple is generated:
 
 ```
 <http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:alternate-name> "ALTERNATE_NAME"^^<http://www.w3.org/2001/XMLSchema#string>.
 ```
 
-A gene (ID) can have multiple alternate symbols. For each alternate symbol ALTERNATE_SYMBOL, the following triple is 
-generated:
+A gene (ID) can have multiple alternate symbols. For each alternate symbol ALTERNATE_SYMBOL different from SYMBOL, the 
+following triple is generated:
 
 ```
 <http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:alternate-symbol> "ALTERNATE_SYMBOL"^^<http://www.w3.org/2001/XMLSchema#string>.

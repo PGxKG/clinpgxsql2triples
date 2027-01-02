@@ -219,17 +219,19 @@ class GenesTTLFactory(AbstractTTLFactory):
             ]:
                 self._write_literal(subject, predicate_name, value, datatype)
 
-            # Writing alternate names
+            # Writing alternate names (the main name can be repeated in the alternate names which we avoid in triples)
             rows_alternate_names = self._query_db('SELECT DISTINCT alternate_name FROM genes_alternate_names ' +
                                                   'WHERE pharmgkb_id = "' + gene_pharmgkb_id + '"')
             for t in rows_alternate_names:
-                self._write_literal(subject, "alternate-name", t[0], "string")
+                if t[0] != r[8]:
+                    self._write_literal(subject, "alternate-name", t[0], "string")
 
-            # Writing alternate symbols
+            # Writing alternate symbols (the main symbol can be repeated in the alternate symbols which we avoid in triples)
             rows_alternate_symbols = self._query_db('SELECT DISTINCT alternate_symbol FROM genes_alternate_symbols ' +
                                                     'WHERE pharmgkb_id = "' + gene_pharmgkb_id + '"')
             for t in rows_alternate_symbols:
-                self._write_literal(subject, "alternate-symbol", t[0], "string")
+                if t[0] != r[9]:
+                    self._write_literal(subject, "alternate-symbol", t[0], "string")
 
             # Writing cross references
             rows_cross_references = self._query_db('SELECT DISTINCT cross_reference_source, cross_reference_id ' +
