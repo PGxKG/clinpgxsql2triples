@@ -11,7 +11,7 @@ are typed as ``pharmgkb_vocabulary:Drug``. Their types in ClinPGx (e.g., "Drug",
 
 ## Fields from SQL that are not added in TTL
 
-* ``vip_count`` from ``chemicals`` table (not available in ClinPGx, 0 for all chemicals)
+* ``vip_count`` from ``chemicals`` table (not available in ClinPGx)
 
 ## Composition of the TTL file
 
@@ -176,19 +176,19 @@ A drug can have a SMILES and an InChI. If they are available (SMILES, INCHI), th
 ```
 
 A drug also has information about its guidelines, annotations, and labels. The following triples are generated if the value
-is not empty (``dosing_guidelines``, ``label_has_dosing_info``, and ``fda_label_has_prescribing_info`` are "Yes" or "No"):
+is neither empty nor ``NULL`` (``dosing_guidelines``, ``label_has_dosing_info``, and ``fda_label_has_prescribing_info`` are "true" or "false"):
 
 ```
-<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:dosing_guidelines> "DOSING_GUIDELINES"^^<http://www.w3.org/2001/XMLSchema#string>.
+<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:dosing_guidelines> "DOSING_GUIDELINES"^^<http://www.w3.org/2001/XMLSchema#boolean>.
 <http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:clinical_annotation_count> "CLINICAL_ANNOTATION_COUNT"^^<http://www.w3.org/2001/XMLSchema#integer>.
 <http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:variant_annotation_count> "VARIANT_ANNOTATION_COUNT"^^<http://www.w3.org/2001/XMLSchema#integer>.
 <http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:pathway_count> "PATHWAY_COUNT"^^<http://www.w3.org/2001/XMLSchema#integer>.
 <http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:top_clinical_annotation_level> "TOP_CLINICAL_ANNOTATION_LEVEL"^^<http://www.w3.org/2001/XMLSchema#string>.
 <http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:top_fda_label_testing_level> "TOP_FDA_LABEL_TESTING_LEVEL"^^<http://www.w3.org/2001/XMLSchema#string>.
 <http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:top_any_drug_label_testing_level> "TOP_ANY_DRUG_LABEL_TESTING_LEVEL"^^<http://www.w3.org/2001/XMLSchema#string>.
-<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:label_has_dosing_info> "LABEL_HAS_DOSING_INFO"^^<http://www.w3.org/2001/XMLSchema#string>.
+<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:label_has_dosing_info> "LABEL_HAS_DOSING_INFO"^^<http://www.w3.org/2001/XMLSchema#boolean>.
 <http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:top_cpic_pairs_level> "TOP_CPIC_PAIRS_LEVEL"^^<http://www.w3.org/2001/XMLSchema#string>.
-<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:fda_label_has_prescribing_info> "FDA_LABEL_HAS_PRESCRIBING_INFO"^^<http://www.w3.org/2001/XMLSchema#string>.
+<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:fda_label_has_prescribing_info> "FDA_LABEL_HAS_PRESCRIBING_INFO"^^<http://www.w3.org/2001/XMLSchema#boolean>.
 <http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:in_fda_pgx_association_sections> "IN_FDA_PGX_ASSOCIATION_SECTIONS"^^<http://www.w3.org/2001/XMLSchema#string>.
 ```
 

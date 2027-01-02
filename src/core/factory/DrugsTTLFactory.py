@@ -364,19 +364,19 @@ class DrugsTTLFactory(AbstractTTLFactory):
 
             # Writing guidelines, annotations, and labels information
             for predicate_name, value, datatype in [
-                ("dosing_guidelines", self._sql_boolean_to_yes_no(r[4]), "string"),
+                ("dosing_guidelines", self._sql_boolean_to_xsd_boolean(r[4]), "boolean"),
                 ("clinical_annotation_count", r[5], "integer"),
                 ("variant_annotation_count", r[6], "integer"),
                 ("pathway_count", r[7], "integer"),
                 ("top_clinical_annotation_level", r[8], "string"),
                 ("top_fda_label_testing_level", r[9], "string"),
                 ("top_any_drug_label_testing_level", r[10], "string"),
-                ("label_has_dosing_info", self._sql_boolean_to_yes_no(r[11]), "string"),
+                ("label_has_dosing_info", self._sql_boolean_to_xsd_boolean(r[11]), "boolean"),
                 ("top_cpic_pairs_level", r[12], "string"),
-                ("fda_label_has_prescribing_info", self._sql_boolean_to_yes_no(r[13]), "string"),
+                ("fda_label_has_prescribing_info", self._sql_boolean_to_xsd_boolean(r[13]), "boolean"),
                 ("in_fda_pgx_association_sections", r[14], "string")
             ]:
-                if value != "":
+                if value is not None and value != "":
                     self._write_triple(subject,
                                        "<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
                                        "\"" + self._escape(value) + "\"^^<http://www.w3.org/2001/XMLSchema#" +

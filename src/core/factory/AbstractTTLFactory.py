@@ -24,11 +24,13 @@ class AbstractTTLFactory:
         return str(text).replace("\\", "\\\\").replace("\"", "\\\"")
 
     @staticmethod
-    def _sql_boolean_to_yes_no(sql_bool):
-        if sql_bool:
-            return "Yes"
+    def _sql_boolean_to_xsd_boolean(sql_bool):
+        if sql_bool is None:
+            return None
+        elif sql_bool:
+            return "true"
         else:
-            return "No"
+            return "false"
 
     def _declare_x_predicate(self, voc_x_predicate):
         self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",

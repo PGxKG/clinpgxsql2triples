@@ -142,8 +142,8 @@ Resulting in the following triples being generated:
 <http://bio2rdf.org/pharmgkb:ID> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <http://pharmgkb.org/gene/ID>.
 <http://bio2rdf.org/pharmgkb:ID> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <http://www4.wiwiss.fu-berlin.de/diseasome/resource/genes/ID>.
 <http://bio2rdf.org/pharmgkb:ID> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <http://dbpedia.org/resource/ID>.
-<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:has-variant-annotation> "HAS_VARIANT_ANNOTATION"^^<http://www.w3.org/2001/XMLSchema#string>.
-<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:cpic-dosing-guideline> "HAS_CPIC_DOSING_GUIDELINES"^^<http://www.w3.org/2001/XMLSchema#string>.
+<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:has-variant-annotation> "HAS_VARIANT_ANNOTATION"^^<http://www.w3.org/2001/XMLSchema#boolean>.
+<http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:cpic-dosing-guideline> "HAS_CPIC_DOSING_GUIDELINES"^^<http://www.w3.org/2001/XMLSchema#boolean>.
 <http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:chromosome-start-grch37> "CHROMOSOME_START_GRCH37"^^<http://www.w3.org/2001/XMLSchema#integer>.
 <http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:chromosome-end-grch37> "CHROMOSOME_STOP_GRCH37"^^<http://www.w3.org/2001/XMLSchema#integer>.
 <http://bio2rdf.org/pharmgkb:ID> <http://bio2rdf.org/pharmgkb_vocabulary:chromosome-start-grch38> "CHROMOSOME_START_GRCH38"^^<http://www.w3.org/2001/XMLSchema#integer>.

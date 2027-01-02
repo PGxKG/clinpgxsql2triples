@@ -320,12 +320,12 @@ class GenesTTLFactory(AbstractTTLFactory):
                                "<http://dbpedia.org/resource/" + gene_pharmgkb_id + ">")
             self._write_triple(subject,
                                "<http://bio2rdf.org/pharmgkb_vocabulary:has-variant-annotation>",
-                               "\"" + self._sql_boolean_to_yes_no(r[1]) +
-                               "\"^^<http://www.w3.org/2001/XMLSchema#string>")
+                               "\"" + self._sql_boolean_to_xsd_boolean(r[1]) +
+                               "\"^^<http://www.w3.org/2001/XMLSchema#boolean>")
             self._write_triple(subject,
                                "<http://bio2rdf.org/pharmgkb_vocabulary:cpic-dosing-guideline>",
-                               "\"" + self._sql_boolean_to_yes_no(r[2]) +
-                               "\"^^<http://www.w3.org/2001/XMLSchema#string>")
+                               "\"" + self._sql_boolean_to_xsd_boolean(r[2]) +
+                               "\"^^<http://www.w3.org/2001/XMLSchema#boolean>")
             if r[4] != "":
                 self._write_triple(subject,
                                    "<http://bio2rdf.org/pharmgkb_vocabulary:chromosome-start-grch37>",
