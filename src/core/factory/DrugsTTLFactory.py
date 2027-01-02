@@ -201,8 +201,8 @@ class DrugsTTLFactory(AbstractTTLFactory):
     def generate_ttl(self, logger):
         self._write_preamble()
         self._write_predicates_declarations()
-        self._write_external_vocabulary_ref_predicates_definitions(logger)
-        self._write_cross_references_predicates_definitions()
+        self._write_external_vocabularies_predicate_declarations(logger)
+        self._write_cross_references_predicate_declarations()
 
         self._write_drugs(logger)
 
@@ -518,58 +518,18 @@ class DrugsTTLFactory(AbstractTTLFactory):
                                                "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
                                                uri_in_voc_subject)
 
-    def _write_external_vocabulary_ref_predicates_definitions(self, logger):
+    def _write_external_vocabularies_predicate_declarations(self, logger):
         for name, vocabulary in DrugsTTLFactory._external_vocabularies.items():
-            self._write_external_vocabulary_ref_predicate_definition(vocabulary['voc_x_predicate'])
-            self._write_x_pharmgkb_predicate_definition(vocabulary['voc_id'])
+            self._declare_x_predicate(vocabulary['voc_x_predicate'])
+            self._declare_x_pharmgkb_predicate(vocabulary['voc_id'])
 
             if not vocabulary['confidence']:
                 logger.warning(name + " identifier and namespace may be wrong")
 
-    def _write_cross_references_predicates_definitions(self):
+    def _write_cross_references_predicate_declarations(self):
         for source in DrugsTTLFactory._cross_references_sources.values():
             if source['write_definition']:
-                self._write_external_vocabulary_ref_predicate_definition(source['voc_x_predicate'])
+                self._declare_x_predicate(source['voc_x_predicate'])
 
                 if source['voc_id'] != '':
-                    self._write_x_pharmgkb_predicate_definition(source['voc_id'])
-
-    def _write_x_pharmgkb_predicate_definition(self, voc_id):
-        self._write_triple("<http://bio2rdf.org/" + voc_id + "_vocabulary:x-pharmgkb>",
-                           "<http://www.w3.org/2000/01/rdf-schema#label>",
-                           "\"x pharmgkb [" + voc_id + "_vocabulary:x-pharmgkb]\"@en")
-        self._write_triple("<http://bio2rdf.org/" + voc_id + "_vocabulary:x-pharmgkb>",
-                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                           "<http://www.w3.org/2002/07/owl#ObjectProperty>")
-
-    def _write_external_vocabulary_ref_predicate_definition(self, voc_x_predicate):
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
-                           "<http://purl.org/dc/terms/identifier>",
-                           "\"pharmgkb_vocabulary:" + voc_x_predicate +
-                           "\"^^<http://www.w3.org/2001/XMLSchema#string>")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
-                           "<http://bio2rdf.org/bio2rdf_vocabulary:namespace>",
-                           "\"pharmgkb_vocabulary\"^^<http://www.w3.org/2001/XMLSchema#string>")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
-                           "<http://bio2rdf.org/bio2rdf_vocabulary:identifier>",
-                           "\"" + voc_x_predicate + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
-                           "<http://bio2rdf.org/bio2rdf_vocabulary:uri>",
-                           "\"http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate
-                           + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
-                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                           "<http://bio2rdf.org/pharmgkb_vocabulary:Resource>")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
-                           "<http://rdfs.org/ns/void#inDataset>",
-                           self._DATASET_URI)
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
-                           "<http://www.w3.org/2000/01/rdf-schema#label>",
-                           "\"" + voc_x_predicate.replace('-', ' ') + " [pharmgkb_vocabulary:" +
-                           voc_x_predicate + "]\"@en")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
-                           "<http://purl.org/dc/terms/title>",
-                           "\"" + voc_x_predicate.replace('-', ' ') + "\"@en")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
-                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                           "<http://www.w3.org/2002/07/owl#ObjectProperty>")
+                    self._declare_x_pharmgkb_predicate(source['voc_id'])

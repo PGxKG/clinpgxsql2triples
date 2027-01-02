@@ -23,6 +23,46 @@ class AbstractTTLFactory:
         # Escape the characters that are not allowed as is in a TTL string
         return str(text).replace("\\", "\\\\").replace("\"", "\\\"")
 
+    def _declare_x_predicate(self, voc_x_predicate):
+        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
+                           "<http://purl.org/dc/terms/identifier>",
+                           "\"pharmgkb_vocabulary:" + voc_x_predicate +
+                           "\"^^<http://www.w3.org/2001/XMLSchema#string>")
+        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
+                           "<http://bio2rdf.org/bio2rdf_vocabulary:namespace>",
+                           "\"pharmgkb_vocabulary\"^^<http://www.w3.org/2001/XMLSchema#string>")
+        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
+                           "<http://bio2rdf.org/bio2rdf_vocabulary:identifier>",
+                           "\"" + voc_x_predicate + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
+        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
+                           "<http://bio2rdf.org/bio2rdf_vocabulary:uri>",
+                           "\"http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate
+                           + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
+        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
+                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+                           "<http://bio2rdf.org/pharmgkb_vocabulary:Resource>")
+        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
+                           "<http://rdfs.org/ns/void#inDataset>",
+                           self._DATASET_URI)
+        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
+                           "<http://www.w3.org/2000/01/rdf-schema#label>",
+                           "\"" + voc_x_predicate.replace('-', ' ') + " [pharmgkb_vocabulary:" +
+                           voc_x_predicate + "]\"@en")
+        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
+                           "<http://purl.org/dc/terms/title>",
+                           "\"" + voc_x_predicate.replace('-', ' ') + "\"@en")
+        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + voc_x_predicate + ">",
+                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+                           "<http://www.w3.org/2002/07/owl#ObjectProperty>")
+
+    def _declare_x_pharmgkb_predicate(self, voc_id):
+        self._write_triple("<http://bio2rdf.org/" + voc_id + "_vocabulary:x-pharmgkb>",
+                           "<http://www.w3.org/2000/01/rdf-schema#label>",
+                           "\"x pharmgkb [" + voc_id + "_vocabulary:x-pharmgkb]\"@en")
+        self._write_triple("<http://bio2rdf.org/" + voc_id + "_vocabulary:x-pharmgkb>",
+                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+                           "<http://www.w3.org/2002/07/owl#ObjectProperty>")
+
     def _close(self):
         self._dbao.close()
         self._ttl_writer.close()
