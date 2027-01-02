@@ -18,6 +18,13 @@ class AbstractTTLFactory:
     def _write_triple(self, subject, predicate, obj):
         self._ttl_writer.write_triple(subject, predicate, obj)
 
+    def _write_literal(self, subject, predicate_name, value, datatype):
+        # Write a triple with a literal as object, only if there is a value
+        if value is not None and value != "":
+            self._write_triple(subject,
+                               "<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
+                               "\"" + self._escape(value) + "\"^^<http://www.w3.org/2001/XMLSchema#" + datatype + ">")
+
     @staticmethod
     def _escape(text):
         # Escape the characters that are not allowed as is in a TTL string

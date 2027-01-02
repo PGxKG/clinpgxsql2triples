@@ -376,11 +376,7 @@ class DrugsTTLFactory(AbstractTTLFactory):
                 ("fda_label_has_prescribing_info", self._sql_boolean_to_xsd_boolean(r[13]), "boolean"),
                 ("in_fda_pgx_association_sections", r[14], "string")
             ]:
-                if value is not None and value != "":
-                    self._write_triple(subject,
-                                       "<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
-                                       "\"" + self._escape(value) + "\"^^<http://www.w3.org/2001/XMLSchema#" +
-                                       datatype + ">")
+                self._write_literal(subject, predicate_name, value, datatype)
 
             # Writing dosing guideline sources
             rows_guideline_sources = self._query_db('SELECT DISTINCT dosing_guideline_source ' +

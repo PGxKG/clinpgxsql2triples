@@ -286,7 +286,7 @@ class GenesTTLFactory(AbstractTTLFactory):
             gene_pharmgkb_id = str(r[0])
             subject = "<http://bio2rdf.org/pharmgkb:" + gene_pharmgkb_id + ">"
 
-            # Writing id, variant annotation, cpic dosing guidelines, chromosome, chromosome start and stop
+            # Writing id
             self._write_triple(subject,
                                "<http://purl.org/dc/terms/identifier>",
                                "\"pharmgkb:" + gene_pharmgkb_id + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
@@ -318,45 +318,28 @@ class GenesTTLFactory(AbstractTTLFactory):
             self._write_triple(subject,
                                "<http://www.w3.org/2000/01/rdf-schema#seeAlso>",
                                "<http://dbpedia.org/resource/" + gene_pharmgkb_id + ">")
-            self._write_triple(subject,
-                               "<http://bio2rdf.org/pharmgkb_vocabulary:has-variant-annotation>",
-                               "\"" + self._sql_boolean_to_xsd_boolean(r[1]) +
-                               "\"^^<http://www.w3.org/2001/XMLSchema#boolean>")
-            self._write_triple(subject,
-                               "<http://bio2rdf.org/pharmgkb_vocabulary:cpic-dosing-guideline>",
-                               "\"" + self._sql_boolean_to_xsd_boolean(r[2]) +
-                               "\"^^<http://www.w3.org/2001/XMLSchema#boolean>")
-            if r[4] != "":
-                self._write_triple(subject,
-                                   "<http://bio2rdf.org/pharmgkb_vocabulary:chromosome-start-grch37>",
-                                   "\"" + str(r[4]) + "\"^^<http://www.w3.org/2001/XMLSchema#integer>")
-            if r[5] != "":
-                self._write_triple(subject,
-                                   "<http://bio2rdf.org/pharmgkb_vocabulary:chromosome-end-grch37>",
-                                   "\"" + str(r[5]) + "\"^^<http://www.w3.org/2001/XMLSchema#integer>")
-            if r[6] != "":
-                self._write_triple(subject,
-                                   "<http://bio2rdf.org/pharmgkb_vocabulary:chromosome-start-grch38>",
-                                   "\"" + str(r[6]) + "\"^^<http://www.w3.org/2001/XMLSchema#integer>")
-            if r[7] != "":
-                self._write_triple(subject,
-                                   "<http://bio2rdf.org/pharmgkb_vocabulary:chromosome-end-grch38>",
-                                   "\"" + str(r[7]) + "\"^^<http://www.w3.org/2001/XMLSchema#integer>")
-            if r[3] != "":
-                self._write_triple(subject,
-                                   "<http://bio2rdf.org/pharmgkb_vocabulary:chromosome>",
-                                   "\"" + str(r[3]) + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
 
-            # Writing names
+            # Writing variant annotation, cpic dosing guidelines, chromosome, chromosome start and stop, name, symbol
+            for predicate_name, value, datatype in [
+                ("has-variant-annotation", self._sql_boolean_to_xsd_boolean(r[1]), "boolean"),
+                ("cpic-dosing-guideline", self._sql_boolean_to_xsd_boolean(r[2]), "boolean"),
+                ("chromosome", r[3], "string"),
+                ("chromosome-start-grch37", r[4], "integer"),
+                ("chromosome-end-grch37", r[5], "integer"),
+                ("chromosome-start-grch38", r[6], "integer"),
+                ("chromosome-end-grch38", r[7], "integer"),
+                ("name", r[8], "string"),
+                ("symbol", r[9], "string")
+            ]:
+                self._write_literal(subject, predicate_name, value, datatype)
+
+            # Writing label, title, and alternate names
             self._write_triple(subject,
                                "<http://www.w3.org/2000/01/rdf-schema#label>",
                                "\"" + self._escape(r[8]) + " [pharmgkb:" + gene_pharmgkb_id + "]\"@en")
             self._write_triple(subject,
                                "<http://purl.org/dc/terms/title>",
                                "\"" + self._escape(r[8]) + "\"@en")
-            self._write_triple(subject,
-                               "<http://bio2rdf.org/pharmgkb_vocabulary:name>",
-                               "\"" + self._escape(r[8]) + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
 
             rows_alternate_names = self._query_db('SELECT DISTINCT alternate_name FROM genes_alternate_names ' +
                                                   'WHERE pharmgkb_id = "' + gene_pharmgkb_id + '"')
@@ -365,11 +348,7 @@ class GenesTTLFactory(AbstractTTLFactory):
                                    "<http://bio2rdf.org/pharmgkb_vocabulary:alternate-name>",
                                    "\"" + self._escape(t[0]) + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
 
-            # Writing symbols
-            self._write_triple(subject,
-                               "<http://bio2rdf.org/pharmgkb_vocabulary:symbol>",
-                               "\"" + self._escape(r[9]) + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
-
+            # Writing alternate symbols
             rows_alternate_symbols = self._query_db('SELECT DISTINCT alternate_symbol FROM genes_alternate_symbols ' +
                                                     'WHERE pharmgkb_id = "' + gene_pharmgkb_id + '"')
             for t in rows_alternate_symbols:
