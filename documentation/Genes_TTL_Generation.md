@@ -59,6 +59,7 @@ At the beginning of the file, all metadata will be described:
 For a predicate PREDICATE, the following triples are generated:
 
 ```
+<http://bio2rdf.org/pharmgkb_vocabulary:PREDICATE> <http://purl.org/dc/terms/identifier> "pharmgkb_vocabulary:PREDICATE"^^<http://www.w3.org/2001/XMLSchema#string>.
 <http://bio2rdf.org/pharmgkb_vocabulary:PREDICATE> <http://bio2rdf.org/bio2rdf_vocabulary:namespace> "pharmgkb_vocabulary"^^<http://www.w3.org/2001/XMLSchema#string>.
 <http://bio2rdf.org/pharmgkb_vocabulary:PREDICATE> <http://bio2rdf.org/bio2rdf_vocabulary:identifier> "PREDICATE"^^<http://www.w3.org/2001/XMLSchema#string>.
 <http://bio2rdf.org/pharmgkb_vocabulary:PREDICATE> <http://bio2rdf.org/bio2rdf_vocabulary:uri> "http://bio2rdf.org/pharmgkb_vocabulary:PREDICATE"^^<http://www.w3.org/2001/XMLSchema#string>.

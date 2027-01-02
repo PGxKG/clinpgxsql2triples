@@ -221,85 +221,32 @@ class DrugsTTLFactory(AbstractTTLFactory):
         self._close()
 
     def _write_preamble(self):
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Drug>",
-                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                           "<http://www.w3.org/2002/07/owl#Class>")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Drug>",
-                           "<http://purl.org/dc/terms/identifier>",
-                           "\"pharmgkb_vocabulary:Drug\"^^<http://www.w3.org/2001/XMLSchema#string>")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Drug>",
-                           "<http://bio2rdf.org/bio2rdf_vocabulary:namespace>",
-                           "\"pharmgkb_vocabulary\"^^<http://www.w3.org/2001/XMLSchema#string>")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Drug>",
-                           "<http://bio2rdf.org/bio2rdf_vocabulary:identifier>",
-                           "\"Drug\"^^<http://www.w3.org/2001/XMLSchema#string>")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Drug>",
-                           "<http://bio2rdf.org/bio2rdf_vocabulary:uri>",
-                           "\"http://bio2rdf.org/pharmgkb_vocabulary:Drug\"^^<http://www.w3.org/2001/XMLSchema#string>")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Drug>",
-                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                           "<http://bio2rdf.org/pharmgkb_vocabulary:Resource>")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Drug>",
-                           "<http://rdfs.org/ns/void#inDataset>",
-                           self._DATASET_URI)
-        self._write_label_and_title("<http://bio2rdf.org/pharmgkb_vocabulary:Drug>",
-                                    "pharmgkb_vocabulary:Drug",
-                                    "PharmGKB Drug")
+        self._write_resource("pharmgkb_vocabulary", "Drug", "PharmGKB Drug", "<http://www.w3.org/2002/07/owl#Class>")
         self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:namespace>",
                            "<http://www.w3.org/2000/01/rdf-schema#label>",
                            "\"Bio2RDF namespace\"")
-        self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:namespace>",
-                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                           "<http://www.w3.org/2002/07/owl#DatatypeProperty>")
+        self._write_type("<http://bio2rdf.org/bio2rdf_vocabulary:namespace>",
+                         "<http://www.w3.org/2002/07/owl#DatatypeProperty>")
         self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:identifier>",
                            "<http://www.w3.org/2000/01/rdf-schema#label>",
                            "\"Bio2RDF identifier\"")
-        self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:identifier>",
-                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                           "<http://www.w3.org/2002/07/owl#DatatypeProperty>")
+        self._write_type("<http://bio2rdf.org/bio2rdf_vocabulary:identifier>",
+                         "<http://www.w3.org/2002/07/owl#DatatypeProperty>")
         self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:uri>",
                            "<http://www.w3.org/2000/01/rdf-schema#label>",
                            "\"Bio2RDF uri\"")
-        self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:uri>",
-                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                           "<http://www.w3.org/2002/07/owl#DatatypeProperty>")
+        self._write_type("<http://bio2rdf.org/bio2rdf_vocabulary:uri>",
+                         "<http://www.w3.org/2002/07/owl#DatatypeProperty>")
         self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:x-identifiers.org>",
                            "<http://www.w3.org/2000/01/rdf-schema#label>",
                            "\"identifiers.org URI\"")
-        self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:x-identifiers.org>",
-                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                           "<http://www.w3.org/2002/07/owl#ObjectProperty>")
+        self._write_type("<http://bio2rdf.org/bio2rdf_vocabulary:x-identifiers.org>",
+                         "<http://www.w3.org/2002/07/owl#ObjectProperty>")
         self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Resource>",
                            "<http://www.w3.org/2000/01/rdf-schema#label>",
                            "\"pharmgkb resource [pharmgkb_vocabulary:Resource]\"")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Resource>",
-                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                           "<http://www.w3.org/2000/01/rdf-schema#Resource>")
-
-    def _write_predicates_declarations(self):
-        for predicate_name in DrugsTTLFactory._predicates:
-            self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
-                               "<http://bio2rdf.org/bio2rdf_vocabulary:namespace>",
-                               "\"pharmgkb_vocabulary\"^^<http://www.w3.org/2001/XMLSchema#string>")
-            self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
-                               "<http://bio2rdf.org/bio2rdf_vocabulary:identifier>",
-                               "\"" + predicate_name + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
-            self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
-                               "<http://bio2rdf.org/bio2rdf_vocabulary:uri>",
-                               "\"http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name +
-                               "\"^^<http://www.w3.org/2001/XMLSchema#string>")
-            self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
-                               "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                               "<http://bio2rdf.org/pharmgkb_vocabulary:Resource>")
-            self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
-                               "<http://rdfs.org/ns/void#inDataset>",
-                               self._DATASET_URI)
-            self._write_label_and_title("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
-                                        "pharmgkb_vocabulary:" + predicate_name,
-                                        predicate_name)
-            self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
-                               "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                               "<http://www.w3.org/2002/07/owl#DatatypeProperty>")
+        self._write_type("<http://bio2rdf.org/pharmgkb_vocabulary:Resource>",
+                         "<http://www.w3.org/2000/01/rdf-schema#Resource>")
 
     def _write_drugs(self, logger):
         rows_drugs = self._query_db('SELECT DISTINCT pharmgkb_id, name, smiles, inchi, dosing_guidelines, ' +
@@ -316,29 +263,7 @@ class DrugsTTLFactory(AbstractTTLFactory):
             subject = "<http://bio2rdf.org/pharmgkb:" + drug_pharmgkb_id + ">"
 
             # Writing ids and names
-            self._write_triple(subject,
-                               "<http://purl.org/dc/terms/identifier>",
-                               "\"pharmgkb:" + drug_pharmgkb_id + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
-            self._write_triple(subject,
-                               "<http://bio2rdf.org/bio2rdf_vocabulary:namespace>",
-                               "\"pharmgkb\"^^<http://www.w3.org/2001/XMLSchema#string>")
-            self._write_triple(subject,
-                               "<http://bio2rdf.org/bio2rdf_vocabulary:identifier>",
-                               "\"" + drug_pharmgkb_id + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
-            self._write_triple(subject,
-                               "<http://bio2rdf.org/bio2rdf_vocabulary:uri>",
-                               "\"http://bio2rdf.org/pharmgkb:" + drug_pharmgkb_id +
-                               "\"^^<http://www.w3.org/2001/XMLSchema#string>")
-            self._write_triple(subject,
-                               "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                               "<http://bio2rdf.org/pharmgkb_vocabulary:Resource>")
-            self._write_triple(subject,
-                               "<http://rdfs.org/ns/void#inDataset>",
-                               self._DATASET_URI)
-            self._write_label_and_title(subject, "pharmgkb:" + drug_pharmgkb_id, r[1])
-            self._write_triple(subject,
-                               "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                               "<http://bio2rdf.org/pharmgkb_vocabulary:Drug>")
+            self._write_resource("pharmgkb", drug_pharmgkb_id, r[1], "<http://bio2rdf.org/pharmgkb_vocabulary:Drug>")
 
             # Writing SMILES, InChI, guidelines, annotations, and labels information
             for predicate_name, value, datatype in [
@@ -436,14 +361,10 @@ class DrugsTTLFactory(AbstractTTLFactory):
                     self._write_triple("<http://identifiers.org/" + voc_id + "/" + id_in_voc + ">",
                                        "<http://www.w3.org/2002/07/owl#sameAs>",
                                        uri_in_voc_subject)
-                    self._write_triple(uri_in_voc_subject,
-                                       "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                                       "<http://bio2rdf.org/" + voc_id + "_vocabulary:Resource>")
+                    self._write_type(uri_in_voc_subject, "<http://bio2rdf.org/" + voc_id + "_vocabulary:Resource>")
 
                     if mapping_predicate == "rdf:type":
-                        self._write_triple(subject,
-                                           "a",
-                                           uri_in_voc_subject)
+                        self._write_type(subject, uri_in_voc_subject)
 
             # Writing cross references
             rows_cross_references = self._query_db('SELECT DISTINCT cross_reference_source, cross_reference_id ' +
@@ -503,9 +424,7 @@ class DrugsTTLFactory(AbstractTTLFactory):
                         self._write_triple("<http://identifiers.org/" + voc_id + "/" + id_in_voc + ">",
                                            "<http://www.w3.org/2002/07/owl#sameAs>",
                                            uri_in_voc_subject)
-                        self._write_triple(uri_in_voc_subject,
-                                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                                           "<http://bio2rdf.org/" + voc_id + "_vocabulary:Resource>")
+                        self._write_type(uri_in_voc_subject, "<http://bio2rdf.org/" + voc_id + "_vocabulary:Resource>")
 
                         if mapping_predicate == "owl:sameAs":
                             self._write_triple(subject,
@@ -522,9 +441,7 @@ class DrugsTTLFactory(AbstractTTLFactory):
                                                subject)
 
                         elif mapping_predicate == "rdf:type":
-                            self._write_triple(subject,
-                                               "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                                               uri_in_voc_subject)
+                            self._write_type(subject, uri_in_voc_subject)
 
     def _write_external_vocabularies_predicate_declarations(self, logger):
         for name, vocabulary in DrugsTTLFactory._external_vocabularies.items():

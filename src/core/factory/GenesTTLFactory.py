@@ -183,91 +183,37 @@ class GenesTTLFactory(AbstractTTLFactory):
         self._close()
 
     def _write_preamble(self):
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Gene>",
-                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                           "<http://www.w3.org/2002/07/owl#Class>")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Gene>",
-                           "<http://purl.org/dc/terms/identifier>",
-                           "\"pharmgkb_vocabulary:Gene\"^^<http://www.w3.org/2001/XMLSchema#string>")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Gene>",
-                           "<http://bio2rdf.org/bio2rdf_vocabulary:namespace>",
-                           "\"pharmgkb_vocabulary\"^^<http://www.w3.org/2001/XMLSchema#string>")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Gene>",
-                           "<http://bio2rdf.org/bio2rdf_vocabulary:identifier>",
-                           "\"Gene\"^^<http://www.w3.org/2001/XMLSchema#string>")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Gene>",
-                           "<http://bio2rdf.org/bio2rdf_vocabulary:uri>",
-                           "\"http://bio2rdf.org/pharmgkb_vocabulary:Gene\"^^<http://www.w3.org/2001/XMLSchema#string>")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Gene>",
-                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                           "<http://bio2rdf.org/pharmgkb_vocabulary:Resource>")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Gene>",
-                           "<http://rdfs.org/ns/void#inDataset>",
-                           self._DATASET_URI)
-        self._write_label_and_title("<http://bio2rdf.org/pharmgkb_vocabulary:Gene>",
-                                    "pharmgkb_vocabulary:Gene",
-                                    "PharmGKB Gene")
+        self._write_resource("pharmgkb_vocabulary", "Gene", "PharmGKB Gene", "<http://www.w3.org/2002/07/owl#Class>")
         self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:namespace>",
                            "<http://www.w3.org/2000/01/rdf-schema#label>",
                            "\"Bio2RDF namespace\"")
-        self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:namespace>",
-                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                           "<http://www.w3.org/2002/07/owl#DatatypeProperty>")
+        self._write_type("<http://bio2rdf.org/bio2rdf_vocabulary:namespace>",
+                         "<http://www.w3.org/2002/07/owl#DatatypeProperty>")
         self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:identifier>",
                            "<http://www.w3.org/2000/01/rdf-schema#label>",
                            "\"Bio2RDF identifier\"")
-        self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:identifier>",
-                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                           "<http://www.w3.org/2002/07/owl#DatatypeProperty>")
+        self._write_type("<http://bio2rdf.org/bio2rdf_vocabulary:identifier>",
+                         "<http://www.w3.org/2002/07/owl#DatatypeProperty>")
         self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:uri>",
                            "<http://www.w3.org/2000/01/rdf-schema#label>",
                            "\"Bio2RDF uri\"")
-        self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:uri>",
-                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                           "<http://www.w3.org/2002/07/owl#DatatypeProperty>")
+        self._write_type("<http://bio2rdf.org/bio2rdf_vocabulary:uri>",
+                         "<http://www.w3.org/2002/07/owl#DatatypeProperty>")
         self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:x-identifiers.org>",
                            "<http://www.w3.org/2000/01/rdf-schema#label>",
                            "\"identifiers.org URI\"")
-        self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:x-identifiers.org>",
-                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                           "<http://www.w3.org/2002/07/owl#ObjectProperty>")
+        self._write_type("<http://bio2rdf.org/bio2rdf_vocabulary:x-identifiers.org>",
+                         "<http://www.w3.org/2002/07/owl#ObjectProperty>")
         self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:x-provider-uri>",
                            "<http://www.w3.org/2000/01/rdf-schema#label>",
                            "\"Provider URI\"")
-        self._write_triple("<http://bio2rdf.org/bio2rdf_vocabulary:x-provider-uri>",
-                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                           "<http://www.w3.org/2002/07/owl#ObjectProperty>")
+        self._write_type("<http://bio2rdf.org/bio2rdf_vocabulary:x-provider-uri>",
+                         "<http://www.w3.org/2002/07/owl#ObjectProperty>")
         self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Resource>",
                            "<http://www.w3.org/2000/01/rdf-schema#label>",
                            "\"pharmgkb resource [pharmgkb_vocabulary:Resource]\"")
-        self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:Resource>",
-                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                           "<http://www.w3.org/2000/01/rdf-schema#Resource>")
-
-    def _write_predicates_declarations(self):
-        for predicate_name in GenesTTLFactory._predicates:
-            self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
-                               "<http://bio2rdf.org/bio2rdf_vocabulary:namespace>",
-                               "\"pharmgkb_vocabulary\"^^<http://www.w3.org/2001/XMLSchema#string>")
-            self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
-                               "<http://bio2rdf.org/bio2rdf_vocabulary:identifier>",
-                               "\"" + predicate_name + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
-            self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
-                               "<http://bio2rdf.org/bio2rdf_vocabulary:uri>",
-                               "\"http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name +
-                               "\"^^<http://www.w3.org/2001/XMLSchema#string>")
-            self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
-                               "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                               "<http://bio2rdf.org/pharmgkb_vocabulary:Resource>")
-            self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
-                               "<http://rdfs.org/ns/void#inDataset>",
-                               self._DATASET_URI)
-            self._write_label_and_title("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
-                                        "pharmgkb_vocabulary:" + predicate_name,
-                                        predicate_name)
-            self._write_triple("<http://bio2rdf.org/pharmgkb_vocabulary:" + predicate_name + ">",
-                               "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                               "<http://www.w3.org/2002/07/owl#DatatypeProperty>")
+        self._write_type("<http://bio2rdf.org/pharmgkb_vocabulary:Resource>",
+                         "<http://www.w3.org/2000/01/rdf-schema#Resource>")
 
     def _write_genes(self, logger):
         rows_genes = self._query_db('SELECT DISTINCT pharmgkb_id, has_variant_annotation, ' +
@@ -280,29 +226,8 @@ class GenesTTLFactory(AbstractTTLFactory):
             gene_pharmgkb_id = str(r[0])
             subject = "<http://bio2rdf.org/pharmgkb:" + gene_pharmgkb_id + ">"
 
-            # Writing id
-            self._write_triple(subject,
-                               "<http://purl.org/dc/terms/identifier>",
-                               "\"pharmgkb:" + gene_pharmgkb_id + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
-            self._write_triple(subject,
-                               "<http://bio2rdf.org/bio2rdf_vocabulary:namespace>",
-                               "\"pharmgkb\"^^<http://www.w3.org/2001/XMLSchema#string>")
-            self._write_triple(subject,
-                               "<http://bio2rdf.org/bio2rdf_vocabulary:identifier>",
-                               "\"" + gene_pharmgkb_id + "\"^^<http://www.w3.org/2001/XMLSchema#string>")
-            self._write_triple(subject,
-                               "<http://bio2rdf.org/bio2rdf_vocabulary:uri>",
-                               "\"http://bio2rdf.org/pharmgkb:" + gene_pharmgkb_id +
-                               "\"^^<http://www.w3.org/2001/XMLSchema#string>")
-            self._write_triple(subject,
-                               "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                               "<http://bio2rdf.org/pharmgkb_vocabulary:Resource>")
-            self._write_triple(subject,
-                               "<http://rdfs.org/ns/void#inDataset>",
-                               self._DATASET_URI)
-            self._write_triple(subject,
-                               "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                               "<http://bio2rdf.org/pharmgkb_vocabulary:Gene>")
+            # Writing ids and names
+            self._write_resource("pharmgkb", gene_pharmgkb_id, r[8], "<http://bio2rdf.org/pharmgkb_vocabulary:Gene>")
             self._write_triple(subject,
                                "<http://www.w3.org/2000/01/rdf-schema#seeAlso>",
                                "<http://pharmgkb.org/gene/" + gene_pharmgkb_id + ">")
@@ -327,9 +252,7 @@ class GenesTTLFactory(AbstractTTLFactory):
             ]:
                 self._write_literal(subject, predicate_name, value, datatype)
 
-            # Writing label, title, and alternate names
-            self._write_label_and_title(subject, "pharmgkb:" + gene_pharmgkb_id, r[8])
-
+            # Writing alternate names
             rows_alternate_names = self._query_db('SELECT DISTINCT alternate_name FROM genes_alternate_names ' +
                                                   'WHERE pharmgkb_id = "' + gene_pharmgkb_id + '"')
             for t in rows_alternate_names:
@@ -397,9 +320,7 @@ class GenesTTLFactory(AbstractTTLFactory):
                         self._write_triple("<http://identifiers.org/" + voc_id + "/" + id_in_voc + ">",
                                            "<http://www.w3.org/2002/07/owl#sameAs>",
                                            uri_in_voc_subject)
-                        self._write_triple(uri_in_voc_subject,
-                                           "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                                           "<http://bio2rdf.org/" + voc_id + "_vocabulary:Resource>")
+                        self._write_type(uri_in_voc_subject, "<http://bio2rdf.org/" + voc_id + "_vocabulary:Resource>")
                         self._write_triple(uri_in_voc_subject,
                                            "<http://rdfs.org/ns/void#inDataset>",
                                            self._DATASET_URI)
@@ -430,9 +351,7 @@ class GenesTTLFactory(AbstractTTLFactory):
                                                    subject)
 
                         elif mapping_predicate == "rdf:type":
-                            self._write_triple(subject,
-                                               "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
-                                               uri_in_voc_subject)
+                            self._write_type(subject, uri_in_voc_subject)
 
     def _check_cross_ref_uniqueness(self, cross_reference_source, cross_reference_id):
         rows = self._query_db('SELECT COUNT(DISTINCT pharmgkb_id) '
